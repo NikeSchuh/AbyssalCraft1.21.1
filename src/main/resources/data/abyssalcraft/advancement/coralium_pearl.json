@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "abyssalcraft:cpearl"
+    },
+    "title": {
+      "text": "Coralium Pearl"
+    },
+    "description": {
+      "text": "Extract a Coralium Pearl from Coralium-infused stone."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "progress": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "abyssalcraft:cpearl"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "abyssalcraft:first_necronomicon"
+}

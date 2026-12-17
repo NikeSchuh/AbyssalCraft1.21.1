@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "abyssalcraft:ahelmet",
+    "abyssalcraft:aplate",
+    "abyssalcraft:alegs",
+    "abyssalcraft:aboots",
+    "abyssalcraft:corhelmet",
+    "abyssalcraft:corplate",
+    "abyssalcraft:corlegs",
+    "abyssalcraft:corboots",
+    "abyssalcraft:dreadiumhelmet",
+    "abyssalcraft:dreadiumplate",
+    "abyssalcraft:dreadiumlegs",
+    "abyssalcraft:dreadiumboots",
+    "abyssalcraft:ethaxiumhelmet",
+    "abyssalcraft:ethaxiumplate",
+    "abyssalcraft:ethaxiumlegs",
+    "abyssalcraft:ethaxiumboots"
+  ]
+}

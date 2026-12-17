@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "abyssalcraft:dreadstone"
+    }
+  },
+  "result": {
+    "id": "abyssalcraft:dreadbrick",
+    "count": 4
+  }
+}

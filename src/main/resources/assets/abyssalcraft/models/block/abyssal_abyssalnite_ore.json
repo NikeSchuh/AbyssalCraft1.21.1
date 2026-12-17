@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "abyssalcraft:block/abyssal_abyssalnite_ore"
+  }
+}

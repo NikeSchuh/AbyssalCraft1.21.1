@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "abyssalcraft:necronomicon"
+    },
+    "title": {
+      "text": "The Necronomicon"
+    },
+    "description": {
+      "text": "Craft or find your first Necronomicon."
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/deepslate_tiles.png"
+  },
+  "criteria": {
+    "progress": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "abyssalcraft:necronomicon"
+          }
+        ]
+      }
+    }
+  }
+}

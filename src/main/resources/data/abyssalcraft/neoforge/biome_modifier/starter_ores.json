@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "abyssalcraft:overworld_coralium",
+    "abyssalcraft:overworld_abyssalnite"
+  ],
+  "step": "underground_ores"
+}

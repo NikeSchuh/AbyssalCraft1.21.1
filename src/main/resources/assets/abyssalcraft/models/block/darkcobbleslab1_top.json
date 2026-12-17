@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "abyssalcraft:block/darkstone_cobble",
+    "top": "abyssalcraft:block/darkstone_cobble",
+    "side": "abyssalcraft:block/darkstone_cobble"
+  }
+}

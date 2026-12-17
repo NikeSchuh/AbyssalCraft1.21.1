@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "abyssalcraft:abyingot"
+    }
+  ],
+  "result": {
+    "id": "abyssalcraft:nugget_abyssalnite",
+    "count": 9
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "APA",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "abyssalcraft:abyssalcobblestone"
+    },
+    "P": {
+      "item": "abyssalcraft:cpearl"
+    }
+  },
+  "result": {
+    "id": "abyssalcraft:psdl",
+    "count": 1
+  }
+}

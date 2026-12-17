@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "abyssalcraft:elysian_stone"
+    }
+  },
+  "result": {
+    "id": "abyssalcraft:elysian_stone_brick",
+    "count": 4
+  }
+}

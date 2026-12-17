@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "abyssalcraft:block/gateway_field"
+    },
+    "axis=z": {
+      "model": "abyssalcraft:block/gateway_field",
+      "y": 90
+    }
+  }
+}

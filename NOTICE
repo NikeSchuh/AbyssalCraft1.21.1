@@ -1,0 +1,21 @@
+AbyssalCraft 1.21.1 is an unofficial NeoForge port of AbyssalCraft.
+Original AbyssalCraft: Copyright (c) 2012–2026 Shinoow and contributors.
+Original repository: https://github.com/Shinoow/AbyssalCraft
+Source baseline: master at 3301772d65f114341e743e5afc51ac1befa27cfe
+Published legacy baseline: Minecraft 1.12.2, 2.0.0-BETA-7, June 15, 2026,
+source commit 8a4b1d22beeba5a3517132b6f3799f00f1914de3.
+
+The original source is licensed under GNU LGPL version 3. LICENSE contains
+the LGPLv3 text; COPYING contains GPLv3, which the LGPLv3 incorporates.
+The port changes the original implementation to run on Minecraft 1.21.1 and
+NeoForge. Retain the copyright and license in any adapted upstream source file
+and identify modifications prominently. For binary builds, supply complete
+corresponding source for that build, with its Gradle wrapper, build scripts
+and notices, through the same distribution page as the binary.
+
+The original project's textures, models and sounds are not covered by its
+source code license. They are All Rights Reserved unless stated otherwise.
+This port must not carry or download those files in its build process.
+Replacement assets must be original, expressly licensed for redistribution,
+or references to Minecraft's existing assets only (without copying them).
+Record replacement sources and terms separately when third-party art is used.

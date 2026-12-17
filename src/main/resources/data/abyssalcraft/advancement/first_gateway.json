@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "abyssalcraft:gatewaykey"
+    },
+    "title": {
+      "text": "Gateway Key"
+    },
+    "description": {
+      "text": "Craft the first Gateway Key."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "progress": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "abyssalcraft:gatewaykey"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "abyssalcraft:coralium_pearl"
+}

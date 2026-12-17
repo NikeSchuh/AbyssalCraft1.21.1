@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "abyssalcraft:coralium"
+    },
+    {
+      "item": "abyssalcraft:coralium"
+    },
+    {
+      "item": "abyssalcraft:coralium"
+    },
+    {
+      "item": "abyssalcraft:coralium"
+    },
+    {
+      "item": "abyssalcraft:coralium"
+    }
+  ],
+  "result": {
+    "id": "abyssalcraft:ccluster5",
+    "count": 1
+  }
+}

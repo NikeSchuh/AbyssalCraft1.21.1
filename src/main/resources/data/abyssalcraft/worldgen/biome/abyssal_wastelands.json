@@ -1,0 +1,52 @@
+{
+  "carvers": {},
+  "downfall": 0.2,
+  "temperature": 0.77,
+  "effects": {
+    "sky_color": 7048313,
+    "fog_color": 5467226,
+    "grass_color": 6520153,
+    "foliage_color": 5338455,
+    "water_color": 3627874,
+    "water_fog_color": 1518643,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "abyssalcraft:abyssal_coralium"
+    ],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "monster": [
+      {
+        "type": "abyssalcraft:abyssalzombie",
+        "weight": 35,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "abyssalcraft:depthsghoul",
+        "weight": 22,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ]
+  }
+}

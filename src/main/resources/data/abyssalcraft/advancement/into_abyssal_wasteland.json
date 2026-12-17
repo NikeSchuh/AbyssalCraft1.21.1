@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "abyssalcraft:abystone"
+    },
+    "title": {
+      "text": "Abyssal Wasteland"
+    },
+    "description": {
+      "text": "Pass through a gateway to the Abyssal Wasteland."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "progress": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "abyssalcraft:abyssal_wasteland"
+      }
+    }
+  },
+  "parent": "abyssalcraft:first_gateway"
+}

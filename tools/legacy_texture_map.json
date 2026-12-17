@@ -1,0 +1,238 @@
+{
+  "single": {
+    "assets/abyssalcraft/textures/block/darkstone.png": "assets/abyssalcraft/textures/blocks/ds.png",
+    "assets/abyssalcraft/textures/block/darkstone_cobble.png": "assets/abyssalcraft/textures/blocks/dsc.png",
+    "assets/abyssalcraft/textures/block/abystone.png": "assets/abyssalcraft/textures/blocks/as.png",
+    "assets/abyssalcraft/textures/block/abyssalcobblestone.png": "assets/abyssalcraft/textures/blocks/abyssalcobblestone.png",
+    "assets/abyssalcraft/textures/block/dreadstone.png": "assets/abyssalcraft/textures/blocks/drs.png",
+    "assets/abyssalcraft/textures/block/dreadstonecobblestone.png": "assets/abyssalcraft/textures/blocks/dreadstonecobblestone.png",
+    "assets/abyssalcraft/textures/block/elysian_stone.png": "assets/abyssalcraft/textures/blocks/abydrs.png",
+    "assets/abyssalcraft/textures/block/elysian_cobblestone.png": "assets/abyssalcraft/textures/blocks/abyssalnitecobblestone.png",
+    "assets/abyssalcraft/textures/block/cstone.png": "assets/abyssalcraft/textures/blocks/cstone.png",
+    "assets/abyssalcraft/textures/block/coraliumcobblestone.png": "assets/abyssalcraft/textures/blocks/coraliumcobblestone.png",
+    "assets/abyssalcraft/textures/block/omotholstone.png": "assets/abyssalcraft/textures/blocks/os.png",
+    "assets/abyssalcraft/textures/block/monolithstone.png": "assets/abyssalcraft/textures/blocks/monolithstone.png",
+    "assets/abyssalcraft/textures/block/ethaxium.png": "assets/abyssalcraft/textures/blocks/eth.png",
+    "assets/abyssalcraft/textures/block/darkstone_brick.png": "assets/abyssalcraft/textures/blocks/dsb.png",
+    "assets/abyssalcraft/textures/block/chiseled_darkstone_brick.png": "assets/abyssalcraft/textures/blocks/dsbc.png",
+    "assets/abyssalcraft/textures/block/cracked_darkstone_brick.png": "assets/abyssalcraft/textures/blocks/dsbcr.png",
+    "assets/abyssalcraft/textures/block/abybrick.png": "assets/abyssalcraft/textures/blocks/asb.png",
+    "assets/abyssalcraft/textures/block/chiseled_abyssal_stone_brick.png": "assets/abyssalcraft/textures/blocks/asbc.png",
+    "assets/abyssalcraft/textures/block/cracked_abyssal_stone_brick.png": "assets/abyssalcraft/textures/blocks/asbcr.png",
+    "assets/abyssalcraft/textures/block/dreadbrick.png": "assets/abyssalcraft/textures/blocks/drsb.png",
+    "assets/abyssalcraft/textures/block/chiseled_dreadstone_brick.png": "assets/abyssalcraft/textures/blocks/drsbc.png",
+    "assets/abyssalcraft/textures/block/cracked_dreadstone_brick.png": "assets/abyssalcraft/textures/blocks/drsbcr.png",
+    "assets/abyssalcraft/textures/block/elysian_stone_brick.png": "assets/abyssalcraft/textures/blocks/abydrsb.png",
+    "assets/abyssalcraft/textures/block/chiseled_elysian_stone_brick.png": "assets/abyssalcraft/textures/blocks/abydrsbc.png",
+    "assets/abyssalcraft/textures/block/cracked_elysian_stone_brick.png": "assets/abyssalcraft/textures/blocks/abydrsbcr.png",
+    "assets/abyssalcraft/textures/block/cstonebrick.png": "assets/abyssalcraft/textures/blocks/coralium_bricks/bricks_base.png",
+    "assets/abyssalcraft/textures/block/dsglow.png": "assets/abyssalcraft/textures/blocks/dsglow.png",
+    "assets/abyssalcraft/textures/block/abyblock.png": "assets/abyssalcraft/textures/blocks/boa.png",
+    "assets/abyssalcraft/textures/block/corblock.png": "assets/abyssalcraft/textures/blocks/boc.png",
+    "assets/abyssalcraft/textures/block/dreadiumblock.png": "assets/abyssalcraft/textures/blocks/bod.png",
+    "assets/abyssalcraft/textures/block/ethaxiumblock.png": "assets/abyssalcraft/textures/blocks/boe.png",
+    "assets/abyssalcraft/textures/block/dreadlandsdirt.png": "assets/abyssalcraft/textures/blocks/dreadlandsdirt.png",
+    "assets/abyssalcraft/textures/block/dreadgrass_top.png": "assets/abyssalcraft/textures/blocks/drgtop.png",
+    "assets/abyssalcraft/textures/block/dreadgrass_side.png": "assets/abyssalcraft/textures/blocks/drgsides.png",
+    "assets/abyssalcraft/textures/block/abyssalsand.png": "assets/abyssalcraft/textures/blocks/abyssalsand.png",
+    "assets/abyssalcraft/textures/block/abyssalsandglass.png": "assets/abyssalcraft/textures/blocks/abyssalsandglass.png",
+    "assets/abyssalcraft/textures/block/dltlog.png": "assets/abyssalcraft/textures/blocks/dlttside.png",
+    "assets/abyssalcraft/textures/block/dltlog_top.png": "assets/abyssalcraft/textures/blocks/dltttop.png",
+    "assets/abyssalcraft/textures/block/dltleaves.png": "assets/abyssalcraft/textures/blocks/dlt_l.png",
+    "assets/abyssalcraft/textures/block/dltplank.png": "assets/abyssalcraft/textures/blocks/dltplank.png",
+    "assets/abyssalcraft/textures/block/dltsapling.png": "assets/abyssalcraft/textures/blocks/dlts.png",
+    "assets/abyssalcraft/textures/block/dreadlog.png": "assets/abyssalcraft/textures/blocks/drtside.png",
+    "assets/abyssalcraft/textures/block/dreadlog_top.png": "assets/abyssalcraft/textures/blocks/drttop.png",
+    "assets/abyssalcraft/textures/block/dreadleaves.png": "assets/abyssalcraft/textures/blocks/drt_l.png",
+    "assets/abyssalcraft/textures/block/dreadplanks.png": "assets/abyssalcraft/textures/blocks/drtplank.png",
+    "assets/abyssalcraft/textures/block/dreadsapling.png": "assets/abyssalcraft/textures/blocks/drts.png",
+    "assets/abyssalcraft/textures/block/shoggothblock.png": "assets/abyssalcraft/textures/blocks/shoggothooze.png",
+    "assets/abyssalcraft/textures/item/abyingot.png": "assets/abyssalcraft/textures/items/ai.png",
+    "assets/abyssalcraft/textures/item/cingot.png": "assets/abyssalcraft/textures/items/rci.png",
+    "assets/abyssalcraft/textures/item/dreadiumingot.png": "assets/abyssalcraft/textures/items/di.png",
+    "assets/abyssalcraft/textures/item/ethaxiumingot.png": "assets/abyssalcraft/textures/items/ei.png",
+    "assets/abyssalcraft/textures/item/nugget_abyssalnite.png": "assets/abyssalcraft/textures/items/nugget_abyssalnite.png",
+    "assets/abyssalcraft/textures/item/nugget_coralium.png": "assets/abyssalcraft/textures/items/nugget_coralium.png",
+    "assets/abyssalcraft/textures/item/nugget_dreadium.png": "assets/abyssalcraft/textures/items/nugget_dreadium.png",
+    "assets/abyssalcraft/textures/item/nugget_ethaxium.png": "assets/abyssalcraft/textures/items/nugget_ethaxium.png",
+    "assets/abyssalcraft/textures/item/coralium.png": "assets/abyssalcraft/textures/items/cg.png",
+    "assets/abyssalcraft/textures/item/cpearl.png": "assets/abyssalcraft/textures/items/cp.png",
+    "assets/abyssalcraft/textures/item/cchunk.png": "assets/abyssalcraft/textures/items/cc.png",
+    "assets/abyssalcraft/textures/item/cbrick.png": "assets/abyssalcraft/textures/items/cbrick.png",
+    "assets/abyssalcraft/textures/item/ethbrick.png": "assets/abyssalcraft/textures/items/eb.png",
+    "assets/abyssalcraft/textures/item/platec.png": "assets/abyssalcraft/textures/items/cpp.png",
+    "assets/abyssalcraft/textures/item/dreadplate.png": "assets/abyssalcraft/textures/items/dpp.png",
+    "assets/abyssalcraft/textures/item/dreadshard.png": "assets/abyssalcraft/textures/items/dsoa.png",
+    "assets/abyssalcraft/textures/item/dreadfragment.png": "assets/abyssalcraft/textures/items/df.png",
+    "assets/abyssalcraft/textures/item/nitre.png": "assets/abyssalcraft/textures/items/nitre.png",
+    "assets/abyssalcraft/textures/item/sulfur.png": "assets/abyssalcraft/textures/items/sulfur.png",
+    "assets/abyssalcraft/textures/item/lifecrystal.png": "assets/abyssalcraft/textures/items/lifecrystal.png",
+    "assets/abyssalcraft/textures/item/shadowfragment.png": "assets/abyssalcraft/textures/items/sf.png",
+    "assets/abyssalcraft/textures/item/shadowshard.png": "assets/abyssalcraft/textures/items/ss.png",
+    "assets/abyssalcraft/textures/item/shadowgem.png": "assets/abyssalcraft/textures/items/sg.png",
+    "assets/abyssalcraft/textures/item/oblivionshard.png": "assets/abyssalcraft/textures/items/os.png",
+    "assets/abyssalcraft/textures/item/dreadkey.png": "assets/abyssalcraft/textures/items/dk.png",
+    "assets/abyssalcraft/textures/item/ghoul_flesh.png": "assets/abyssalcraft/textures/items/ghoul_flesh.png",
+    "assets/abyssalcraft/textures/item/omotholflesh.png": "assets/abyssalcraft/textures/items/omotholflesh.png",
+    "assets/abyssalcraft/textures/item/dreaded_ghoul_flesh.png": "assets/abyssalcraft/textures/items/dreaded_ghoul_flesh.png",
+    "assets/abyssalcraft/textures/item/shadow_ghoul_flesh.png": "assets/abyssalcraft/textures/items/shadow_ghoul_flesh.png",
+    "assets/abyssalcraft/textures/item/shoggothflesh_abyssal.png": "assets/abyssalcraft/textures/items/shoggothflesh_abyssalwasteland.png",
+    "assets/abyssalcraft/textures/item/shoggothflesh_dreaded.png": "assets/abyssalcraft/textures/items/shoggothflesh_dreadlands.png",
+    "assets/abyssalcraft/textures/item/shoggothflesh_omothol.png": "assets/abyssalcraft/textures/items/shoggothflesh_omothol.png",
+    "assets/abyssalcraft/textures/item/shoggothflesh_shadow.png": "assets/abyssalcraft/textures/items/shoggothflesh_darkrealm.png",
+    "assets/abyssalcraft/textures/item/skin_abyssalwasteland.png": "assets/abyssalcraft/textures/items/skin_abyssalwasteland.png",
+    "assets/abyssalcraft/textures/item/skin_dreadlands.png": "assets/abyssalcraft/textures/items/skin_dreadlands.png",
+    "assets/abyssalcraft/textures/item/skin_omothol.png": "assets/abyssalcraft/textures/items/skin_omothol.png",
+    "assets/abyssalcraft/textures/item/eldritchscale.png": "assets/abyssalcraft/textures/items/eldritchscale.png",
+    "assets/abyssalcraft/textures/item/essence_abyssalwasteland.png": "assets/abyssalcraft/textures/items/essence_abyssalwasteland.png",
+    "assets/abyssalcraft/textures/item/essence_dreadlands.png": "assets/abyssalcraft/textures/items/essence_dreadlands.png",
+    "assets/abyssalcraft/textures/item/essence_omothol.png": "assets/abyssalcraft/textures/items/essence_omothol.png",
+    "assets/abyssalcraft/textures/item/gatekeeperessence.png": "assets/abyssalcraft/textures/items/gatekeeperessence.png",
+    "assets/abyssalcraft/textures/item/ccluster2.png": "assets/abyssalcraft/textures/items/cgca.png",
+    "assets/abyssalcraft/textures/item/ccluster3.png": "assets/abyssalcraft/textures/items/cgcb.png",
+    "assets/abyssalcraft/textures/item/ccluster4.png": "assets/abyssalcraft/textures/items/cgcc.png",
+    "assets/abyssalcraft/textures/item/ccluster5.png": "assets/abyssalcraft/textures/items/cgcd.png",
+    "assets/abyssalcraft/textures/item/ccluster6.png": "assets/abyssalcraft/textures/items/cgce.png",
+    "assets/abyssalcraft/textures/item/ccluster7.png": "assets/abyssalcraft/textures/items/cgcf.png",
+    "assets/abyssalcraft/textures/item/ccluster8.png": "assets/abyssalcraft/textures/items/cgcg.png",
+    "assets/abyssalcraft/textures/item/ccluster9.png": "assets/abyssalcraft/textures/items/cgch.png",
+    "assets/abyssalcraft/textures/item/apick.png": "assets/abyssalcraft/textures/items/ap.png",
+    "assets/abyssalcraft/textures/item/aaxe.png": "assets/abyssalcraft/textures/items/aa.png",
+    "assets/abyssalcraft/textures/item/ashovel.png": "assets/abyssalcraft/textures/items/as.png",
+    "assets/abyssalcraft/textures/item/asword.png": "assets/abyssalcraft/textures/items/asw.png",
+    "assets/abyssalcraft/textures/item/ahoe.png": "assets/abyssalcraft/textures/items/ah.png",
+    "assets/abyssalcraft/textures/item/corpick.png": "assets/abyssalcraft/textures/items/rcp.png",
+    "assets/abyssalcraft/textures/item/coraxe.png": "assets/abyssalcraft/textures/items/rca.png",
+    "assets/abyssalcraft/textures/item/corshovel.png": "assets/abyssalcraft/textures/items/rcs.png",
+    "assets/abyssalcraft/textures/item/corsword.png": "assets/abyssalcraft/textures/items/rcsw.png",
+    "assets/abyssalcraft/textures/item/corhoe.png": "assets/abyssalcraft/textures/items/rch.png",
+    "assets/abyssalcraft/textures/item/dreadiumpickaxe.png": "assets/abyssalcraft/textures/items/ddp.png",
+    "assets/abyssalcraft/textures/item/dreadiumaxe.png": "assets/abyssalcraft/textures/items/dda.png",
+    "assets/abyssalcraft/textures/item/dreadiumshovel.png": "assets/abyssalcraft/textures/items/dds.png",
+    "assets/abyssalcraft/textures/item/dreadiumsword.png": "assets/abyssalcraft/textures/items/ddsw.png",
+    "assets/abyssalcraft/textures/item/dreadiumhoe.png": "assets/abyssalcraft/textures/items/ddh.png",
+    "assets/abyssalcraft/textures/item/ethaxiumpickaxe.png": "assets/abyssalcraft/textures/items/ep.png",
+    "assets/abyssalcraft/textures/item/ethaxiumaxe.png": "assets/abyssalcraft/textures/items/ea.png",
+    "assets/abyssalcraft/textures/item/ethaxiumshovel.png": "assets/abyssalcraft/textures/items/es.png",
+    "assets/abyssalcraft/textures/item/ethaxiumsword.png": "assets/abyssalcraft/textures/items/esw.png",
+    "assets/abyssalcraft/textures/item/ethaxiumhoe.png": "assets/abyssalcraft/textures/items/eh.png",
+    "assets/abyssalcraft/textures/item/ahelmet.png": "assets/abyssalcraft/textures/items/aah.png",
+    "assets/abyssalcraft/textures/item/aplate.png": "assets/abyssalcraft/textures/items/aac.png",
+    "assets/abyssalcraft/textures/item/alegs.png": "assets/abyssalcraft/textures/items/aap.png",
+    "assets/abyssalcraft/textures/item/aboots.png": "assets/abyssalcraft/textures/items/aab.png",
+    "assets/abyssalcraft/textures/models/armor/abyssalnite_layer_1.png": "assets/abyssalcraft/textures/armor/abyssalnite_1.png",
+    "assets/abyssalcraft/textures/models/armor/abyssalnite_layer_2.png": "assets/abyssalcraft/textures/armor/abyssalnite_2.png",
+    "assets/abyssalcraft/textures/item/corhelmet.png": "assets/abyssalcraft/textures/items/ach.png",
+    "assets/abyssalcraft/textures/item/corplate.png": "assets/abyssalcraft/textures/items/acc.png",
+    "assets/abyssalcraft/textures/item/corlegs.png": "assets/abyssalcraft/textures/items/acp.png",
+    "assets/abyssalcraft/textures/item/corboots.png": "assets/abyssalcraft/textures/items/acb.png",
+    "assets/abyssalcraft/textures/models/armor/coralium_layer_1.png": "assets/abyssalcraft/textures/armor/coralium_1.png",
+    "assets/abyssalcraft/textures/models/armor/coralium_layer_2.png": "assets/abyssalcraft/textures/armor/coralium_2.png",
+    "assets/abyssalcraft/textures/item/dreadiumhelmet.png": "assets/abyssalcraft/textures/items/addh.png",
+    "assets/abyssalcraft/textures/item/dreadiumplate.png": "assets/abyssalcraft/textures/items/addc.png",
+    "assets/abyssalcraft/textures/item/dreadiumlegs.png": "assets/abyssalcraft/textures/items/addp.png",
+    "assets/abyssalcraft/textures/item/dreadiumboots.png": "assets/abyssalcraft/textures/items/addb.png",
+    "assets/abyssalcraft/textures/models/armor/dreadium_layer_1.png": "assets/abyssalcraft/textures/armor/dreadium_1.png",
+    "assets/abyssalcraft/textures/models/armor/dreadium_layer_2.png": "assets/abyssalcraft/textures/armor/dreadium_2.png",
+    "assets/abyssalcraft/textures/item/ethaxiumhelmet.png": "assets/abyssalcraft/textures/items/aeh.png",
+    "assets/abyssalcraft/textures/item/ethaxiumplate.png": "assets/abyssalcraft/textures/items/aec.png",
+    "assets/abyssalcraft/textures/item/ethaxiumlegs.png": "assets/abyssalcraft/textures/items/aep.png",
+    "assets/abyssalcraft/textures/item/ethaxiumboots.png": "assets/abyssalcraft/textures/items/aeb.png",
+    "assets/abyssalcraft/textures/models/armor/ethaxium_layer_1.png": "assets/abyssalcraft/textures/armor/ethaxium_1.png",
+    "assets/abyssalcraft/textures/models/armor/ethaxium_layer_2.png": "assets/abyssalcraft/textures/armor/ethaxium_2.png",
+    "assets/abyssalcraft/textures/block/coralium_still.png": "assets/abyssalcraft/textures/blocks/cwater_still.png",
+    "assets/abyssalcraft/textures/block/coralium_flow.png": "assets/abyssalcraft/textures/blocks/cwater_flow.png"
+  },
+  "composite": {
+    "assets/abyssalcraft/textures/block/chiseled_coralium_stone_brick.png": [
+      "assets/abyssalcraft/textures/blocks/coralium_bricks/bricks_base.png",
+      "assets/abyssalcraft/textures/blocks/coralium_bricks/sigil.png"
+    ],
+    "assets/abyssalcraft/textures/block/cracked_coralium_stone_brick.png": [
+      "assets/abyssalcraft/textures/blocks/coralium_bricks/bricks_base.png",
+      "assets/abyssalcraft/textures/blocks/coralium_bricks/cracks.png"
+    ],
+    "assets/abyssalcraft/textures/block/ethaxiumbrick.png": [
+      "assets/abyssalcraft/textures/blocks/ethaxium_bricks/bricks_base.png",
+      "assets/abyssalcraft/textures/blocks/ethaxium_bricks/faces_1.png"
+    ],
+    "assets/abyssalcraft/textures/block/chiseled_ethaxium_brick.png": [
+      "assets/abyssalcraft/textures/blocks/ethaxium_bricks/bricks_base.png",
+      "assets/abyssalcraft/textures/blocks/ethaxium_bricks/faces_1.png"
+    ],
+    "assets/abyssalcraft/textures/block/cracked_ethaxium_brick.png": [
+      "assets/abyssalcraft/textures/blocks/ethaxium_bricks/bricks_base.png",
+      "assets/abyssalcraft/textures/blocks/ethaxium_bricks/faces_1.png"
+    ],
+    "assets/abyssalcraft/textures/block/abyore.png": [
+      "assets/minecraft/textures/block/stone.png",
+      "assets/abyssalcraft/textures/blocks/ores/abyssalnite.png"
+    ],
+    "assets/abyssalcraft/textures/block/coraliumore.png": [
+      "assets/minecraft/textures/block/stone.png",
+      "assets/abyssalcraft/textures/blocks/ores/coralium.png"
+    ],
+    "assets/abyssalcraft/textures/block/coraliumstone.png": [
+      "assets/minecraft/textures/block/stone.png",
+      "assets/abyssalcraft/textures/blocks/ores/infused_coralium.png"
+    ],
+    "assets/abyssalcraft/textures/block/abycorore.png": [
+      "assets/abyssalcraft/textures/blocks/as.png",
+      "assets/abyssalcraft/textures/blocks/ores/abyssal_coralium.png"
+    ],
+    "assets/abyssalcraft/textures/block/abydreadore.png": [
+      "assets/abyssalcraft/textures/blocks/drs.png",
+      "assets/abyssalcraft/textures/blocks/ores/abyssalnite.png"
+    ],
+    "assets/abyssalcraft/textures/block/dreadore.png": [
+      "assets/abyssalcraft/textures/blocks/drs.png",
+      "assets/abyssalcraft/textures/blocks/ores/dreaded_abyssalnite.png"
+    ],
+    "assets/abyssalcraft/textures/block/abyssal_abyssalnite_ore.png": [
+      "assets/abyssalcraft/textures/blocks/as.png",
+      "assets/abyssalcraft/textures/blocks/ores/abyssalnite.png"
+    ],
+    "assets/abyssalcraft/textures/block/abypcorore.png": [
+      "assets/abyssalcraft/textures/blocks/as.png",
+      "assets/abyssalcraft/textures/blocks/ores/pearlescent_coralium.png"
+    ],
+    "assets/abyssalcraft/textures/block/abylcorore.png": [
+      "assets/abyssalcraft/textures/blocks/as.png",
+      "assets/abyssalcraft/textures/blocks/ores/liquified_coralium.png"
+    ],
+    "assets/abyssalcraft/textures/block/abyiroore.png": [
+      "assets/abyssalcraft/textures/blocks/as.png",
+      "assets/abyssalcraft/textures/blocks/ores/iron.png"
+    ],
+    "assets/abyssalcraft/textures/block/abygolore.png": [
+      "assets/abyssalcraft/textures/blocks/as.png",
+      "assets/abyssalcraft/textures/blocks/ores/gold.png"
+    ],
+    "assets/abyssalcraft/textures/block/abydiaore.png": [
+      "assets/abyssalcraft/textures/blocks/as.png",
+      "assets/abyssalcraft/textures/blocks/ores/diamond.png"
+    ],
+    "assets/abyssalcraft/textures/block/abynitore.png": [
+      "assets/abyssalcraft/textures/blocks/as.png",
+      "assets/abyssalcraft/textures/blocks/ores/nitre.png"
+    ],
+    "assets/abyssalcraft/textures/block/nitreore.png": [
+      "assets/minecraft/textures/block/stone.png",
+      "assets/abyssalcraft/textures/blocks/ores/nitre.png"
+    ],
+    "assets/abyssalcraft/textures/item/oc.png": [
+      "assets/abyssalcraft/textures/items/oblivion_catalyst/container.png",
+      "assets/abyssalcraft/textures/items/oblivion_catalyst/circle.png",
+      "assets/abyssalcraft/textures/items/oblivion_catalyst/eye.png"
+    ]
+  },
+  "requires_review": {
+    "assets/abyssalcraft/textures/block/psdl.png": {
+      "slots": {
+        "particle": "abyssalcraft:blocks/psdl",
+        "0": "abyssalcraft:blocks/psdl"
+      },
+      "reason": "legacy UV atlas; new model is a full cube. Do not copy atlas to a cube face."
+    }
+  }
+}

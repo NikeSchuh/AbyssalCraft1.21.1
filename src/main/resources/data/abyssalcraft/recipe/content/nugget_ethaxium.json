@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "abyssalcraft:ethaxiumingot"
+    }
+  ],
+  "result": {
+    "id": "abyssalcraft:nugget_ethaxium",
+    "count": 9
+  }
+}

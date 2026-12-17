@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MCM",
+    "MSM",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:polished_deepslate"
+    },
+    "C": {
+      "item": "abyssalcraft:cpearl"
+    },
+    "S": {
+      "item": "abyssalcraft:shadowgem"
+    }
+  },
+  "result": {
+    "id": "abyssalcraft:energypedestal",
+    "count": 1
+  }
+}

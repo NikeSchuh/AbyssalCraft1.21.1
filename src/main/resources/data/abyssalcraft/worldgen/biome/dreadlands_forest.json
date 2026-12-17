@@ -1,0 +1,41 @@
+{
+  "carvers": {},
+  "downfall": 0.2,
+  "temperature": 0.77,
+  "effects": {
+    "sky_color": 6764868,
+    "fog_color": 5317933,
+    "grass_color": 9323587,
+    "foliage_color": 8008247,
+    "water_color": 3627874,
+    "water_fog_color": 1518643,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "abyssalcraft:dread_abyssalnite"
+    ],
+    [],
+    [],
+    [
+      "abyssalcraft:dreadwood"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "monster": []
+  }
+}

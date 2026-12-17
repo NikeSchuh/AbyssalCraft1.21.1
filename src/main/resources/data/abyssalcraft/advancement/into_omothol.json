@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "abyssalcraft:omotholstone"
+    },
+    "title": {
+      "text": "Omothol"
+    },
+    "description": {
+      "text": "Cross into Omothol."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "progress": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "abyssalcraft:omothol"
+      }
+    }
+  },
+  "parent": "abyssalcraft:into_dreadlands"
+}

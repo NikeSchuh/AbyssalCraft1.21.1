@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " # ",
+    "#G#",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "item": "abyssalcraft:shadowgem"
+    },
+    "G": {
+      "item": "abyssalcraft:transmutationgem"
+    }
+  },
+  "result": {
+    "id": "abyssalcraft:oblivionshard",
+    "count": 1
+  }
+}

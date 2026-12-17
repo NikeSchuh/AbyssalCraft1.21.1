@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CGC",
+    "RBR"
+  ],
+  "key": {
+    "C": {
+      "item": "abyssalcraft:cbrick"
+    },
+    "G": {
+      "item": "abyssalcraft:transmutationgem"
+    },
+    "R": {
+      "item": "abyssalcraft:corblock"
+    },
+    "B": {
+      "item": "abyssalcraft:liquid_coralium_bucket"
+    }
+  },
+  "result": {
+    "id": "abyssalcraft:transmutator",
+    "count": 1
+  }
+}

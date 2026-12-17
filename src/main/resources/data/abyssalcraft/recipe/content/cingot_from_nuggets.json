@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "abyssalcraft:nugget_coralium"
+    }
+  },
+  "result": {
+    "id": "abyssalcraft:cingot",
+    "count": 1
+  }
+}

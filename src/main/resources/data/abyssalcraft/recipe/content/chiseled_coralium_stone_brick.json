@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "abyssalcraft:cstonebrickslab1"
+    }
+  },
+  "result": {
+    "id": "abyssalcraft:chiseled_coralium_stone_brick",
+    "count": 1
+  }
+}

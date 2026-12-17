@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "abyssalcraft:ethaxiumbrick"
+    }
+  },
+  "result": {
+    "id": "abyssalcraft:ethaxiumbrickslab1",
+    "count": 6
+  }
+}

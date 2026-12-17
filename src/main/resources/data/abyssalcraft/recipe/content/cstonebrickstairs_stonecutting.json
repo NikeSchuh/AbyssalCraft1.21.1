@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "abyssalcraft:cstonebrick"
+  },
+  "result": {
+    "id": "abyssalcraft:cstonebrickstairs",
+    "count": 1
+  }
+}

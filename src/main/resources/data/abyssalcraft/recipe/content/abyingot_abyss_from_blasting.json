@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "abyssalcraft:abyssal_abyssalnite_ore"
+  },
+  "result": {
+    "id": "abyssalcraft:abyingot",
+    "count": 1
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "abyssalcraft:shadowshard"
+    }
+  },
+  "result": {
+    "id": "abyssalcraft:shadowgem",
+    "count": 1
+  }
+}

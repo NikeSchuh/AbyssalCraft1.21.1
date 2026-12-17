@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "abyssalcraft:block/dreadlog_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "abyssalcraft:block/dreadlog"
+    },
+    "axis=z": {
+      "model": "abyssalcraft:block/dreadlog_horizontal",
+      "x": 90
+    }
+  }
+}

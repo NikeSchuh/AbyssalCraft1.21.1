@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "side": "abyssalcraft:block/dreadlog",
+    "end": "abyssalcraft:block/dreadlog_top"
+  }
+}

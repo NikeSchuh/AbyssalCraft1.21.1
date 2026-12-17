@@ -1,0 +1,18 @@
+.gradle/
+build/
+run/
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+
+# Local-only proprietary texture packs and legacy source JARs.
+/resourcepacks/
+/legacy-jars/
+/AbyssalCraft Original Textures - local.zip
+
+__pycache__/
+*.py[cod]

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "abyssalcraft:abybrick"
+    }
+  },
+  "result": {
+    "id": "abyssalcraft:abyslab1",
+    "count": 6
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "abyssalcraft:darkstone"
+  },
+  "result": {
+    "id": "abyssalcraft:darkstoneslab1",
+    "count": 2
+  }
+}

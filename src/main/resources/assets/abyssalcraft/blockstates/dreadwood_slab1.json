@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "abyssalcraft:block/dreadwood_slab1"
+    },
+    "type=top": {
+      "model": "abyssalcraft:block/dreadwood_slab1_top"
+    },
+    "type=double": {
+      "model": "abyssalcraft:block/dreadplanks"
+    }
+  }
+}

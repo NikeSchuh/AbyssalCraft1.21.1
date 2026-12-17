@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "abyssalcraft:dltlog",
+    "abyssalcraft:dltplank",
+    "abyssalcraft:dreadlog",
+    "abyssalcraft:dreadplanks",
+    "abyssalcraft:dltstairs",
+    "abyssalcraft:dltslab1",
+    "abyssalcraft:dreadwood_stairs",
+    "abyssalcraft:dreadwood_slab1"
+  ]
+}

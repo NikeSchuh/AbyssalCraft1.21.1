@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "abyssalcraft:dreadiumingot"
+    }
+  ],
+  "result": {
+    "id": "abyssalcraft:nugget_dreadium",
+    "count": 9
+  }
+}

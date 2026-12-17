@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "III",
+    "I I"
+  ],
+  "key": {
+    "I": {
+      "item": "abyssalcraft:abyingot"
+    }
+  },
+  "result": {
+    "id": "abyssalcraft:ahelmet",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "abyssalcraft:block/darkstoneslab1"
+    },
+    "type=top": {
+      "model": "abyssalcraft:block/darkstoneslab1_top"
+    },
+    "type=double": {
+      "model": "abyssalcraft:block/darkstone"
+    }
+  }
+}

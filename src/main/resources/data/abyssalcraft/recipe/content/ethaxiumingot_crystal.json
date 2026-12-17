@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "#C#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "abyssalcraft:ethbrick"
+    },
+    "C": {
+      "item": "abyssalcraft:lifecrystal"
+    }
+  },
+  "result": {
+    "id": "abyssalcraft:ethaxiumingot",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "blocks",
+  "ingredient": {
+    "item": "abyssalcraft:dreadstonecobblestone"
+  },
+  "result": {
+    "id": "abyssalcraft:dreadstone",
+    "count": 1
+  },
+  "experience": 0.1,
+  "cookingtime": 100
+}

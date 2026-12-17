@@ -1,0 +1,26 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "abyssalcraft:darklands"
+  ],
+  "spawners": [
+    {
+      "type": "abyssalcraft:abyssalzombie",
+      "weight": 32,
+      "minCount": 1,
+      "maxCount": 3
+    },
+    {
+      "type": "abyssalcraft:shadowcreature",
+      "weight": 30,
+      "minCount": 1,
+      "maxCount": 3
+    },
+    {
+      "type": "abyssalcraft:lessershoggoth",
+      "weight": 6,
+      "minCount": 1,
+      "maxCount": 2
+    }
+  ]
+}

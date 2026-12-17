@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "abyssalcraft:corblock"
+    }
+  ],
+  "result": {
+    "id": "abyssalcraft:cingot",
+    "count": 9
+  }
+}

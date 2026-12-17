@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,spent=false": {
+      "model": "abyssalcraft:block/chagaroth_lair_seal_dormant",
+      "y": 0
+    },
+    "facing=north,spent=true": {
+      "model": "abyssalcraft:block/chagaroth_lair_seal_spent",
+      "y": 0
+    },
+    "facing=east,spent=false": {
+      "model": "abyssalcraft:block/chagaroth_lair_seal_dormant",
+      "y": 90
+    },
+    "facing=east,spent=true": {
+      "model": "abyssalcraft:block/chagaroth_lair_seal_spent",
+      "y": 90
+    },
+    "facing=south,spent=false": {
+      "model": "abyssalcraft:block/chagaroth_lair_seal_dormant",
+      "y": 180
+    },
+    "facing=south,spent=true": {
+      "model": "abyssalcraft:block/chagaroth_lair_seal_spent",
+      "y": 180
+    },
+    "facing=west,spent=false": {
+      "model": "abyssalcraft:block/chagaroth_lair_seal_dormant",
+      "y": 270
+    },
+    "facing=west,spent=true": {
+      "model": "abyssalcraft:block/chagaroth_lair_seal_spent",
+      "y": 270
+    }
+  }
+}

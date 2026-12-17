@@ -1,0 +1,60 @@
+{
+  "type": "abyssalcraft:abyssal_wasteland",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "abyssalcraft:abyssal_wasteland",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "abyssalcraft:abyssal_wastelands",
+          "parameters": {
+            "temperature": 0.0,
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "abyssalcraft:abyssal_swamp",
+          "parameters": {
+            "temperature": -0.55,
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "abyssalcraft:abyssal_desert",
+          "parameters": {
+            "temperature": 0.48,
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "abyssalcraft:abyssal_plateau",
+          "parameters": {
+            "temperature": 0.86,
+            "humidity": 0.0,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0
+          }
+        }
+      ]
+    }
+  }
+}

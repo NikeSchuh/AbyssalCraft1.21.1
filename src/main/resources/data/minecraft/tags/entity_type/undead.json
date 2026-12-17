@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "abyssalcraft:abyssalzombie",
+    "abyssalcraft:depthsghoul",
+    "abyssalcraft:shadowcreature",
+    "abyssalcraft:dragonminion",
+    "abyssalcraft:dragonboss"
+  ]
+}

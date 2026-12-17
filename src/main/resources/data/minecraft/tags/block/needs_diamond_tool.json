@@ -1,0 +1,32 @@
+{
+  "replace": false,
+  "values": [
+    "abyssalcraft:dreadstone",
+    "abyssalcraft:dreadstonecobblestone",
+    "abyssalcraft:elysian_stone",
+    "abyssalcraft:elysian_cobblestone",
+    "abyssalcraft:omotholstone",
+    "abyssalcraft:ethaxium",
+    "abyssalcraft:dreadbrick",
+    "abyssalcraft:chiseled_dreadstone_brick",
+    "abyssalcraft:cracked_dreadstone_brick",
+    "abyssalcraft:elysian_stone_brick",
+    "abyssalcraft:chiseled_elysian_stone_brick",
+    "abyssalcraft:cracked_elysian_stone_brick",
+    "abyssalcraft:ethaxiumbrick",
+    "abyssalcraft:chiseled_ethaxium_brick",
+    "abyssalcraft:cracked_ethaxium_brick",
+    "abyssalcraft:dreadbrickslab1",
+    "abyssalcraft:dreadbrickstairs",
+    "abyssalcraft:ethaxiumbrickslab1",
+    "abyssalcraft:ethaxiumbrickstairs",
+    "abyssalcraft:coraliumstone",
+    "abyssalcraft:abycorore",
+    "abyssalcraft:abydreadore",
+    "abyssalcraft:dreadore",
+    "abyssalcraft:abypcorore",
+    "abyssalcraft:abylcorore",
+    "abyssalcraft:abydiaore",
+    "abyssalcraft:psdl"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "CCC",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:stone"
+    },
+    "C": {
+      "item": "abyssalcraft:ccluster3"
+    }
+  },
+  "result": {
+    "id": "abyssalcraft:coraliumstone",
+    "count": 1
+  }
+}

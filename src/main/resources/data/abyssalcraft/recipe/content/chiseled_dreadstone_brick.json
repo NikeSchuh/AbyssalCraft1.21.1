@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "abyssalcraft:dreadbrickslab1"
+    }
+  },
+  "result": {
+    "id": "abyssalcraft:chiseled_dreadstone_brick",
+    "count": 1
+  }
+}

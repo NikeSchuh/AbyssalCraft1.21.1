@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "I I",
+    "I I"
+  ],
+  "key": {
+    "I": {
+      "item": "abyssalcraft:cingot"
+    }
+  },
+  "result": {
+    "id": "abyssalcraft:corboots",
+    "count": 1
+  }
+}

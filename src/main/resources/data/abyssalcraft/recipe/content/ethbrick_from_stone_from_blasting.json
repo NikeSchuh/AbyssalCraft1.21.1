@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "abyssalcraft:ethaxium"
+  },
+  "result": {
+    "id": "abyssalcraft:ethbrick",
+    "count": 1
+  },
+  "experience": 0.1,
+  "cookingtime": 100
+}

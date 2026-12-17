@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "abyssalcraft:coraliumore",
+    "abyssalcraft:abycorore",
+    "abyssalcraft:abypcorore",
+    "abyssalcraft:abylcorore"
+  ]
+}

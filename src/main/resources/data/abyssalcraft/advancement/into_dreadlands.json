@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "abyssalcraft:dreadstone"
+    },
+    "title": {
+      "text": "Dreadlands"
+    },
+    "description": {
+      "text": "Open a path to the Dreadlands."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "progress": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "abyssalcraft:dreadlands"
+      }
+    }
+  },
+  "parent": "abyssalcraft:into_abyssal_wasteland"
+}

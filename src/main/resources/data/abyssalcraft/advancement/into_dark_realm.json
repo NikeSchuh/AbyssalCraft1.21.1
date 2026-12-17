@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:obsidian"
+    },
+    "title": {
+      "text": "The Dark Realm"
+    },
+    "description": {
+      "text": "Descend into the Dark Realm from Omothol."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "progress": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "abyssalcraft:dark_realm"
+      }
+    }
+  },
+  "parent": "abyssalcraft:into_omothol"
+}

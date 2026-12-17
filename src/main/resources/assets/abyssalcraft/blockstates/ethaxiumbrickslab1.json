@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "abyssalcraft:block/ethaxiumbrickslab1"
+    },
+    "type=top": {
+      "model": "abyssalcraft:block/ethaxiumbrickslab1_top"
+    },
+    "type=double": {
+      "model": "abyssalcraft:block/ethaxiumbrick"
+    }
+  }
+}

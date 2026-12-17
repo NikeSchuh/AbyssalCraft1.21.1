@@ -1,0 +1,28 @@
+{
+  "single": {
+    "assets/abyssalcraft/textures/item/ahelmet.png": "assets/abyssalcraft/textures/items/aah.png",
+    "assets/abyssalcraft/textures/item/aplate.png": "assets/abyssalcraft/textures/items/aac.png",
+    "assets/abyssalcraft/textures/item/alegs.png": "assets/abyssalcraft/textures/items/aap.png",
+    "assets/abyssalcraft/textures/item/aboots.png": "assets/abyssalcraft/textures/items/aab.png",
+    "assets/abyssalcraft/textures/models/armor/abyssalnite_layer_1.png": "assets/abyssalcraft/textures/armor/abyssalnite_1.png",
+    "assets/abyssalcraft/textures/models/armor/abyssalnite_layer_2.png": "assets/abyssalcraft/textures/armor/abyssalnite_2.png",
+    "assets/abyssalcraft/textures/item/corhelmet.png": "assets/abyssalcraft/textures/items/ach.png",
+    "assets/abyssalcraft/textures/item/corplate.png": "assets/abyssalcraft/textures/items/acc.png",
+    "assets/abyssalcraft/textures/item/corlegs.png": "assets/abyssalcraft/textures/items/acp.png",
+    "assets/abyssalcraft/textures/item/corboots.png": "assets/abyssalcraft/textures/items/acb.png",
+    "assets/abyssalcraft/textures/models/armor/coralium_layer_1.png": "assets/abyssalcraft/textures/armor/coralium_1.png",
+    "assets/abyssalcraft/textures/models/armor/coralium_layer_2.png": "assets/abyssalcraft/textures/armor/coralium_2.png",
+    "assets/abyssalcraft/textures/item/dreadiumhelmet.png": "assets/abyssalcraft/textures/items/addh.png",
+    "assets/abyssalcraft/textures/item/dreadiumplate.png": "assets/abyssalcraft/textures/items/addc.png",
+    "assets/abyssalcraft/textures/item/dreadiumlegs.png": "assets/abyssalcraft/textures/items/addp.png",
+    "assets/abyssalcraft/textures/item/dreadiumboots.png": "assets/abyssalcraft/textures/items/addb.png",
+    "assets/abyssalcraft/textures/models/armor/dreadium_layer_1.png": "assets/abyssalcraft/textures/armor/dreadium_1.png",
+    "assets/abyssalcraft/textures/models/armor/dreadium_layer_2.png": "assets/abyssalcraft/textures/armor/dreadium_2.png",
+    "assets/abyssalcraft/textures/item/ethaxiumhelmet.png": "assets/abyssalcraft/textures/items/aeh.png",
+    "assets/abyssalcraft/textures/item/ethaxiumplate.png": "assets/abyssalcraft/textures/items/aec.png",
+    "assets/abyssalcraft/textures/item/ethaxiumlegs.png": "assets/abyssalcraft/textures/items/aep.png",
+    "assets/abyssalcraft/textures/item/ethaxiumboots.png": "assets/abyssalcraft/textures/items/aeb.png",
+    "assets/abyssalcraft/textures/models/armor/ethaxium_layer_1.png": "assets/abyssalcraft/textures/armor/ethaxium_1.png",
+    "assets/abyssalcraft/textures/models/armor/ethaxium_layer_2.png": "assets/abyssalcraft/textures/armor/ethaxium_2.png"
+  }
+}

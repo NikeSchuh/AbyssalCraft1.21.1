@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "abyssalcraft:abystone",
+    "abyssalcraft:abyssalcobblestone",
+    "abyssalcraft:abybrick",
+    "abyssalcraft:chiseled_abyssal_stone_brick",
+    "abyssalcraft:cracked_abyssal_stone_brick",
+    "abyssalcraft:abyslab1",
+    "abyssalcraft:abystairs",
+    "abyssalcraft:abyore",
+    "abyssalcraft:coraliumore",
+    "abyssalcraft:abyssal_abyssalnite_ore",
+    "abyssalcraft:abyiroore",
+    "abyssalcraft:abygolore",
+    "abyssalcraft:abynitore",
+    "abyssalcraft:nitreore",
+    "abyssalcraft:abyblock",
+    "abyssalcraft:corblock",
+    "abyssalcraft:dreadiumblock",
+    "abyssalcraft:ethaxiumblock"
+  ]
+}

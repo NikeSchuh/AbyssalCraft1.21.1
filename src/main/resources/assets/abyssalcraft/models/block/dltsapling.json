@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "abyssalcraft:block/dltsapling"
+  },
+  "render_type": "minecraft:cutout"
+}

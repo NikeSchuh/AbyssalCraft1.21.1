@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "abyssalcraft:darkstone_brick"
+  },
+  "result": {
+    "id": "abyssalcraft:dbstairs",
+    "count": 1
+  }
+}

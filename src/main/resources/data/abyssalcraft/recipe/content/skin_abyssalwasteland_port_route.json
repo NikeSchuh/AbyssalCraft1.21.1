@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "abyssalcraft:abyssalcobblestone"
+    }
+  ],
+  "result": {
+    "id": "abyssalcraft:skin_abyssalwasteland",
+    "count": 1
+  }
+}

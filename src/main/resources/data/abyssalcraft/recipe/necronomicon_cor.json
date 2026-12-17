@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SS",
+    "SB"
+  ],
+  "key": {
+    "S": {
+      "item": "abyssalcraft:skin_abyssalwasteland"
+    },
+    "B": {
+      "item": "abyssalcraft:necronomicon"
+    }
+  },
+  "result": {
+    "id": "abyssalcraft:necronomicon_cor",
+    "count": 1
+  }
+}

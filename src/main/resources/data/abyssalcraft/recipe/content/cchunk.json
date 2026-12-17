@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "#S#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "abyssalcraft:ccluster9"
+    },
+    "S": {
+      "item": "abyssalcraft:abystone"
+    }
+  },
+  "result": {
+    "id": "abyssalcraft:cchunk",
+    "count": 1
+  }
+}

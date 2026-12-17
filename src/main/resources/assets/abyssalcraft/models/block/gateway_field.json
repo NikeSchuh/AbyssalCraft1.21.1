@@ -1,0 +1,43 @@
+{
+  "render_type": "minecraft:translucent",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "minecraft:block/nether_portal",
+    "arc": "minecraft:block/nether_portal"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        6
+      ],
+      "to": [
+        15,
+        15,
+        10
+      ],
+      "shade": false,
+      "faces": {
+        "down": {
+          "texture": "#arc"
+        },
+        "up": {
+          "texture": "#arc"
+        },
+        "north": {
+          "texture": "#arc"
+        },
+        "south": {
+          "texture": "#arc"
+        },
+        "east": {
+          "texture": "#arc"
+        },
+        "west": {
+          "texture": "#arc"
+        }
+      }
+    }
+  ]
+}

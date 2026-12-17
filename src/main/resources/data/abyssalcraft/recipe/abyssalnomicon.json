@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EGE",
+    "SBS",
+    "ESE"
+  ],
+  "key": {
+    "E": {
+      "item": "abyssalcraft:ethaxiumingot"
+    },
+    "G": {
+      "item": "abyssalcraft:gatekeeperessence"
+    },
+    "S": {
+      "item": "abyssalcraft:eldritchscale"
+    },
+    "B": {
+      "item": "abyssalcraft:necronomicon_omt"
+    }
+  },
+  "result": {
+    "id": "abyssalcraft:abyssalnomicon",
+    "count": 1
+  }
+}

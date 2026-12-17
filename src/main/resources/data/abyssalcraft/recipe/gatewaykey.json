@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " CP",
+    " BC",
+    "B  "
+  ],
+  "key": {
+    "C": {
+      "item": "abyssalcraft:cpearl"
+    },
+    "P": {
+      "item": "abyssalcraft:oc"
+    },
+    "B": {
+      "item": "minecraft:blaze_rod"
+    }
+  },
+  "result": {
+    "id": "abyssalcraft:gatewaykey",
+    "count": 1
+  }
+}

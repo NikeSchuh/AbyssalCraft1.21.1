@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "abyssalcraft:darkstone_cobble"
+    }
+  },
+  "result": {
+    "id": "abyssalcraft:darkcobbleslab1",
+    "count": 6
+  }
+}
