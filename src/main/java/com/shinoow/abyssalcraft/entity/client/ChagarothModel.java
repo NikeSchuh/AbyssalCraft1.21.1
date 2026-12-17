@@ -17,6 +17,7 @@ final class ChagarothModel extends HierarchicalModel<Chagaroth> {
     private final ModelPart[] heads = new ModelPart[3];
     private final ModelPart[] jaws = new ModelPart[3];
     private final ModelPart[] feelers = new ModelPart[4];
+    private final ModelPart[] tips = new ModelPart[4];
 
     ChagarothModel(ModelPart root) {
         core = root;
@@ -28,6 +29,7 @@ final class ChagarothModel extends HierarchicalModel<Chagaroth> {
         }
         for (int i = 0; i < feelers.length; ++i) {
             feelers[i] = anchor.getChild("feel_" + i);
+            tips[i] = feelers[i].getChild("tip");
         }
     }
 
@@ -85,20 +87,117 @@ final class ChagarothModel extends HierarchicalModel<Chagaroth> {
     @Override
     public void setupAnim(Chagaroth mob, float stride, float movement, float age, float yaw, float pitch) {
         core.getAllParts().forEach(ModelPart::resetPose);
-        int pose = mob.animationPose();
+        Chagaroth.Animation motion = mob.animation(age);
+        float progress = motion.progress();
+        Chagaroth.Phase stage = motion.phase();
+
+        // Common idle, aim and articulated base. Combat offsets are layered on
+        // resetPose each draw so a phase change cannot accumulate transforms.
         trunk.xRot += 0.029F * Mth.cos(age * 0.1F);
-        if (pose == 1) trunk.xRot -= 0.08F;    // projectile wind-up: heads arch and open
-        if (pose == 2) trunk.xRot -= 0.23F;    // close-range slam: lift the trunk
-        if (pose == 3) trunk.y += 0.7F;       // ground eruption: gather into the roots
-        if (pose == 4) trunk.xRot += 0.18F;    // recovery: expose the core
         for (int i = 0; i < heads.length; ++i) {
             float wave = Mth.sin(age * 0.15F + i * 1.38F);
             heads[i].xRot += Mth.clamp(pitch * Mth.DEG_TO_RAD * 0.36F, -0.24F, 0.24F) + wave * 0.06F;
             heads[i].yRot += Mth.clamp(yaw * Mth.DEG_TO_RAD * 0.46F, -0.31F, 0.31F);
-            jaws[i].xRot += pose == 1 ? 0.53F + wave * 0.05F : 0.025F + wave * 0.04F;
+            jaws[i].xRot += 0.025F + wave * 0.04F;
         }
         for (int i = 0; i < feelers.length; ++i) {
-            feelers[i].xRot += Mth.sin(age * 0.23F + i * 1.5F) * (pose == 3 ? 0.32F : 0.10F);
+            feelers[i].xRot += Mth.sin(age * 0.23F + i * 1.5F) * 0.10F;
+        }
+
+        // Wind-up pulls back, strike snaps to a distinct silhouette at impact,
+        // and recovery relaxes from the end of the strike to the idle pose.
+        float lift = ease(progress);
+        float snap = 1.0F - lift;
+        if (stage == Chagaroth.Phase.WINDUP) {
+            switch (motion.attack()) {
+                case VOLLEY -> {
+                    trunk.xRot -= 0.18F * lift;
+                    jaws(0.52F * lift);
+                }
+                case SLAM -> {
+                    trunk.xRot -= 0.35F * lift;
+                    trunk.y -= 2.4F * lift;
+                    roots(-0.49F * lift, 0.21F * lift);
+                }
+                case RUPTURE -> {
+                    trunk.y += 3.2F * lift;
+                    roots(0.50F * lift, -0.36F * lift);
+                }
+                case REND -> {
+                    trunk.xRot -= 0.32F * lift;
+                    // Both front tendrils pull up and together before raking forward.
+                    for (int i = 2; i < 4; ++i) {
+                        feelers[i].xRot -= 0.74F * lift;
+                        feelers[i].yRot += (i == 2 ? 0.46F : -0.78F) * lift;
+                        tips[i].xRot += 0.44F * lift;
+                    }
+                    jaws[1].xRot += 0.58F * lift;
+                }
+                case HALO -> {
+                    trunk.y -= 1.5F * lift;
+                    roots(-0.65F * lift, 0.44F * lift);
+                    for (int i = 0; i < heads.length; ++i) {
+                        heads[i].xRot -= 0.50F * lift;
+                        heads[i].yRot += (i - 1) * 0.42F * lift;
+                        jaws[i].xRot += 0.38F * lift;
+                    }
+                }
+                default -> { }
+            }
+        } else if (stage == Chagaroth.Phase.STRIKE) {
+            switch (motion.attack()) {
+                case VOLLEY -> {
+                    trunk.xRot += 0.12F + 0.23F * snap;
+                    jaws(0.2F + 0.58F * snap);
+                }
+                case SLAM -> {
+                    trunk.xRot += 0.16F + 0.56F * snap;
+                    trunk.y += 4.25F * snap;
+                    roots(0.62F * snap, -0.46F * snap);
+                }
+                case RUPTURE -> {
+                    trunk.y -= 3.10F * snap;
+                    roots(-0.45F * snap, 0.76F * snap);
+                }
+                case REND -> {
+                    trunk.xRot += 0.16F + 0.54F * snap;
+                    jaws[1].xRot += 0.80F * snap;
+                    for (int i = 2; i < 4; ++i) {
+                        feelers[i].xRot += 0.27F + 0.53F * snap;
+                        feelers[i].yRot += (i == 2 ? -0.44F : 0.49F) * snap;
+                        tips[i].xRot -= 0.65F * snap;
+                    }
+                }
+                case HALO -> {
+                    trunk.y += 2.3F * snap;
+                    trunk.xRot += 0.15F + 0.28F * snap;
+                    roots(0.40F * snap, -0.65F * snap);
+                    jaws(0.81F * snap);
+                }
+                default -> { }
+            }
+        } else if (stage == Chagaroth.Phase.RECOVER) {
+            trunk.xRot += (motion.attack() == Chagaroth.Attack.RUPTURE ? 0.12F : 0.16F) * snap;
+            trunk.y += 1.4F * Mth.sin(Mth.PI * progress);
+            if (motion.attack() == Chagaroth.Attack.REND) {
+                feelers[2].xRot += 0.27F * snap;
+                feelers[3].xRot += 0.27F * snap;
+            }
+        }
+    }
+
+    private static float ease(float t) {
+        return t * t * (3.0F - 2.0F * t);
+    }
+
+    private void jaws(float open) {
+        for (ModelPart jaw : jaws) jaw.xRot += open;
+    }
+
+    private void roots(float lift, float curl) {
+        for (int i = 0; i < feelers.length; ++i) {
+            feelers[i].xRot += lift;
+            tips[i].xRot += curl;
         }
     }
 }

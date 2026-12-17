@@ -4,6 +4,7 @@ package com.shinoow.abyssalcraft.entity.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.shinoow.abyssalcraft.entity.DarkRealmContent;
 import com.shinoow.abyssalcraft.entity.Sacthoth;
+import com.shinoow.abyssalcraft.entity.SacthothAttack;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.RenderType;
@@ -24,8 +25,7 @@ public final class DarkRealmClient {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(DarkRealmContent.SACTHOTH.get(),
-                context -> new ShadowRenderer<>(context, "shadowboss", 1.65F, 1.95F));
+        event.registerEntityRenderer(DarkRealmContent.SACTHOTH.get(), SacthothRenderer::new);
         event.registerEntityRenderer(DarkRealmContent.SHADOW_MONSTER.get(),
                 context -> new ShadowRenderer<>(context, "shadowmonster", 1.02F, 1.02F));
         event.registerEntityRenderer(DarkRealmContent.SHADOW_BEAST.get(),
@@ -36,6 +36,34 @@ public final class DarkRealmClient {
 
     private static ResourceLocation texture(String name) {
         return ResourceLocation.fromNamespaceAndPath(DarkRealmContent.MOD_ID, "textures/entity/" + name + ".png");
+    }
+
+    private static final class SacthothRenderer extends HumanoidMobRenderer<Sacthoth, SacthothModel> {
+        private SacthothRenderer(EntityRendererProvider.Context context) {
+            super(context, new SacthothModel(context.bakeLayer(ModelLayers.ZOMBIE)), .64F);
+            addLayer(new EyesLayer<>(this) {
+                @Override
+                public RenderType renderType() {
+                    return RenderType.eyes(texture("shadowboss_eyes"));
+                }
+            });
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(Sacthoth mob) {
+            return texture("shadowboss");
+        }
+
+        @Override
+        protected void scale(Sacthoth mob, PoseStack stack, float tick) {
+            var frame = mob.attackFrame();
+            float inhale = 1.0F;
+            if (frame.move() == SacthothAttack.Move.BREATH) {
+                if (frame.phase() == SacthothAttack.Phase.WINDUP) inhale += frame.progress(tick) * .07F;
+                if (frame.phase() == SacthothAttack.Phase.STRIKE) inhale += .04F + .025F * (float) Math.sin((frame.tick() + tick) * .68);
+            }
+            stack.scale(1.65F * inhale, 1.95F, 1.65F * inhale);
+        }
     }
 
     private static final class ShadowRenderer<T extends Mob> extends HumanoidMobRenderer<T, HumanoidModel<T>> {
@@ -63,9 +91,7 @@ public final class DarkRealmClient {
 
         @Override
         protected void scale(T mob, PoseStack stack, float tick) {
-            float inhale = mob instanceof Sacthoth boss && boss.isBreathing()
-                    ? 1.04F + .025F * (float) Math.sin((mob.tickCount + tick) * .68) : 1.0F;
-            stack.scale(width * inhale, height, width * inhale);
+            stack.scale(width, height, width);
         }
     }
 }

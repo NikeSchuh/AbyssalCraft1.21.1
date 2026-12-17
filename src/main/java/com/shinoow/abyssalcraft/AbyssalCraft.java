@@ -1,6 +1,7 @@
 package com.shinoow.abyssalcraft;
 
 import com.shinoow.abyssalcraft.coralium.CoraliumContent;
+import com.shinoow.abyssalcraft.plague.DreadPlagueContent;
 import com.shinoow.abyssalcraft.content.ArmorContent;
 import com.shinoow.abyssalcraft.entity.DarkRealmContent;
 import com.shinoow.abyssalcraft.entity.JzaharContent;
@@ -35,5 +36,6 @@ public final class AbyssalCraft {
         OmotholContent.register(modBus);
         OmotholProgression.register(modBus);
         DarkRealmContent.register(modBus);
+        DreadPlagueContent.register(modBus);
     }
 }

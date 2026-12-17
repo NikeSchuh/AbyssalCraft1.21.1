@@ -25,7 +25,7 @@ To use compatible original textures in your own instance:
 3. Run this from the source checkout. Replace all three paths with your files and **instance folder**. On Unix use `python3` instead of `py -3`.
 
 ```powershell
-py -3 tools/import_legacy_textures.py "C:\Downloads\AbyssalCraft-1.12.2.jar" "$env:APPDATA\.minecraft" --mod-jar "build\libs\abyssalcraft-0.1.0-alpha.3.jar"
+py -3 tools/import_legacy_textures.py "C:\Downloads\AbyssalCraft-1.12.2.jar" "$env:APPDATA\.minecraft" --mod-jar "build\libs\abyssalcraft-0.1.0-alpha.4.jar"
 ```
 
 4. In the 1.21.1 client, enable **AbyssalCraft Original Textures - local** under **Options → Resource Packs** and move it above **Mod Resources** in the Selected column. The importer writes a separate pack and never changes either JAR. Do not upload or share that pack.

@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.entity;
 
+import com.shinoow.abyssalcraft.plague.DreadPlagueContent;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -42,20 +43,32 @@ import java.util.List;
 public final class Chagaroth extends Monster {
     private static final EntityDataAccessor<Integer> POSE =
             SynchedEntityData.defineId(Chagaroth.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Long> PHASE_START =
+            SynchedEntityData.defineId(Chagaroth.class, EntityDataSerializers.LONG);
     private static final DustParticleOptions CRIMSON = new DustParticleOptions(new Vector3f(0.86F, 0.10F, 0.22F), 1.3F);
+    private static final DustParticleOptions ROOT_GOLD = new DustParticleOptions(new Vector3f(1.0F, 0.62F, 0.18F), 1.4F);
+    private static final DustParticleOptions HALO_VIOLET = new DustParticleOptions(new Vector3f(0.78F, 0.40F, 1.0F), 1.5F);
     private static final double PURSUIT_SQUARED = 36.0 * 36.0;
     private static final double SLAM_RADIUS = 5.0;
     private static final double RUPTURE_RADIUS = 2.8;
     private static final int MAX_RUPTURE_TARGETS = 3;
+    private static final double REND_LENGTH = 16.0;
+    private static final double REND_HALF_WIDTH = 2.75;
+    private static final double HALO_INNER = 5.25;
+    private static final double HALO_OUTER = 11.5;
+    private static final double GROUND_HEIGHT = 1.65;
+    private static final int STARTUP_TICKS = 34;
 
     private final ServerBossEvent bar = new ServerBossEvent(
             getDisplayName(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS);
     private Attack attack = Attack.IDLE;
-    private int windup;
-    private int recovery = 34;
+    private Phase phase = Phase.IDLE;
+    private int phaseTicks;
+    private int initialCooldown = STARTUP_TICKS;
     private int attackIndex;
     private List<Vec3> ruptureMarks = List.of();
     private Vec3 volleyAim;
+    private GroundStrike groundStrike;
 
     public Chagaroth(EntityType<? extends Chagaroth> type, Level level) {
         super(type, level);
@@ -76,12 +89,23 @@ public final class Chagaroth extends Monster {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        builder.define(POSE, Attack.IDLE.ordinal());
+        builder.define(POSE, 0);
+        builder.define(PHASE_START, 0L);
     }
 
-    public int animationPose() {
-        return entityData.get(POSE);
+    /** The animations are snapshots of server combat state, not independent client timers. */
+    public Animation animation(float age) {
+        int state = entityData.get(POSE);
+        Attack active = Attack.VALUES[state & 7];
+        Phase activePhase = Phase.VALUES[(state >> 3) & 3];
+        int duration = state >> 5;
+        float elapsed = (float) (level().getGameTime() - entityData.get(PHASE_START))
+                + Mth.clamp(age - tickCount, 0.0F, 1.0F);
+        return new Animation(active, activePhase, duration == 0 ? 0
+                : Mth.clamp(elapsed / duration, 0.0F, 1.0F));
     }
+
+    public record Animation(Attack attack, Phase phase, float progress) {}
 
     @Override
     protected void registerGoals() {
@@ -128,7 +152,7 @@ public final class Chagaroth extends Monster {
             return false;
         }
         // The lean-back/recovery is the melee window; reward staying close enough to punish it.
-        if (attack == Attack.RECOVER && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+        if (phase == Phase.RECOVER && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             amount *= 1.22F;
         }
         return super.hurt(source, amount);
@@ -148,41 +172,73 @@ public final class Chagaroth extends Monster {
         }
         refreshBossBar(server);
         if (isNoAi()) {
-            clearAttack(Attack.IDLE);
+            if (phase != Phase.IDLE) clearAttack();
             return;
         }
-        if (attack == Attack.RECOVER) {
-            if (--recovery <= 0) setAttack(Attack.IDLE);
+        if (phase != Phase.IDLE) {
+            tickAttack(server, server.players());
             return;
         }
-        if (attack != Attack.IDLE) {
-            if (--windup <= 0) {
-                if (attack == Attack.SLAM) hitSlam(server);
-                if (attack == Attack.VOLLEY) sendVolley(server);
-                if (attack == Attack.RUPTURE) hitRuptures(server);
-                recovery = enraged() ? 28 : 40;
-                clearAttack(Attack.RECOVER);
-            } else if (windup % 6 == 0) {
-                tell(server);
-            }
-            return;
-        }
-        if (recovery > 0) {
-            --recovery;
+        if (initialCooldown > 0) {
+            --initialCooldown;
             return;
         }
         LivingEntity target = getTarget();
         if (!eligibleTarget(target)) {
             return;
         }
-        ++attackIndex;
-        if (getHealth() <= getMaxHealth() * 0.65F && attackIndex % 3 == 0) {
-            beginRupture(server, target);
-        } else if (horizontalDistanceSquared(target.position(), position()) <= SLAM_RADIUS * SLAM_RADIUS
-                && Math.abs(getY() - target.getY()) < 2.4 && attackIndex % 3 != 1) {
-            beginSlam(server);
-        } else {
-            beginVolley(server, target);
+        double horizontal = horizontalDistanceSquared(target.position(), position());
+        boolean near = horizontal <= SLAM_RADIUS * SLAM_RADIUS && Math.abs(getY() - target.getY()) < 2.4;
+        boolean haloReach = horizontal <= HALO_OUTER * HALO_OUTER;
+        boolean rendReach = horizontal <= REND_LENGTH * REND_LENGTH;
+        Attack selected = chooseAttack(++attackIndex, getHealth() <= getMaxHealth() * 0.65F, near, haloReach, rendReach);
+        beginAttack(server, selected, target);
+    }
+
+    static Attack chooseAttack(int index, boolean ruptureUnlocked, boolean close, boolean haloReach, boolean rendReach) {
+        if (ruptureUnlocked && index % 3 == 0) return Attack.RUPTURE;
+        return switch (index % 5) {
+            case 2 -> close ? Attack.SLAM : (rendReach ? Attack.REND : Attack.VOLLEY);
+            case 3 -> haloReach ? Attack.HALO : Attack.VOLLEY;
+            case 4 -> rendReach ? Attack.REND : Attack.VOLLEY;
+            case 0 -> close ? Attack.SLAM : Attack.VOLLEY;
+            default -> Attack.VOLLEY;
+        };
+    }
+
+    void tickAttack(ServerLevel server, Iterable<? extends LivingEntity> arenaTargets) {
+        if (attack == Attack.REND && groundStrike != null) face(groundStrike.forward());
+        switch (phase) {
+            case WINDUP -> {
+                if (--phaseTicks <= 0) {
+                    setPhase(Phase.STRIKE, attack.strikeTicks);
+                    releaseAttack(server, arenaTargets);
+                } else if (phaseTicks % 6 == 0 || phaseTicks == 2) {
+                    tell(server);
+                }
+            }
+            case STRIKE -> {
+                if (--phaseTicks <= 0) {
+                    volleyAim = null;
+                    ruptureMarks = List.of();
+                    groundStrike = null;
+                    setPhase(Phase.RECOVER, enraged() ? 28 : 40);
+                }
+            }
+            case RECOVER -> {
+                if (--phaseTicks <= 0) clearAttack();
+            }
+            case IDLE -> { }
+        }
+    }
+
+    private void releaseAttack(ServerLevel server, Iterable<? extends LivingEntity> arenaTargets) {
+        switch (attack) {
+            case SLAM -> hitSlam(server);
+            case VOLLEY -> sendVolley(server);
+            case RUPTURE -> hitRuptures(server);
+            case REND, HALO -> hitGroundStrike(server, arenaTargets);
+            case IDLE -> { }
         }
     }
 
@@ -204,36 +260,51 @@ public final class Chagaroth extends Monster {
                 && getSensing().hasLineOfSight(target);
     }
 
-    private void beginSlam(ServerLevel server) {
-        windup = 30;
-        setAttack(Attack.SLAM);
-        playSound(SoundEvents.WARDEN_HEARTBEAT, 1.6F, 0.68F);
+    void beginAttack(ServerLevel server, Attack selected, LivingEntity target) {
+        if (phase != Phase.IDLE || selected == Attack.IDLE) return;
+        attack = selected;
+        switch (selected) {
+            case SLAM -> playSound(SoundEvents.WARDEN_HEARTBEAT, 1.6F, 0.68F);
+            case VOLLEY -> {
+                volleyAim = target.getEyePosition();
+                face(volleyAim.subtract(position()));
+                playSound(SoundEvents.WITHER_AMBIENT, 1.35F, 0.68F);
+            }
+            case RUPTURE -> {
+                ArrayList<Vec3> marks = new ArrayList<>();
+                marks.add(target.position());
+                server.players().stream().filter(p -> p != target && eligibleTarget(p))
+                        .sorted(Comparator.comparingDouble(this::distanceToSqr))
+                        .limit(MAX_RUPTURE_TARGETS - 1).map(ServerPlayer::position).forEach(marks::add);
+                ruptureMarks = List.copyOf(marks);
+                playSound(SoundEvents.EVOKER_PREPARE_ATTACK, 1.5F, 0.5F);
+            }
+            case REND -> {
+                Vec3 toward = target.position().subtract(position()).multiply(1.0, 0.0, 1.0);
+                if (toward.lengthSqr() < 0.001) toward = Vec3.directionFromRotation(0, getYRot());
+                groundStrike = GroundStrike.rend(position(), toward.normalize());
+                face(groundStrike.forward());
+                playSound(SoundEvents.RAVAGER_ROAR, 1.55F, 0.62F);
+            }
+            case HALO -> {
+                groundStrike = GroundStrike.halo(position());
+                playSound(SoundEvents.BEACON_POWER_SELECT, 1.65F, 0.53F);
+            }
+            case IDLE -> { }
+        }
+        setPhase(Phase.WINDUP, selected.windupTicks);
         tell(server);
     }
 
-    private void beginVolley(ServerLevel server, LivingEntity target) {
-        volleyAim = target.getEyePosition();
-        float facing = (float) (Mth.atan2(volleyAim.z - getZ(), volleyAim.x - getX()) * Mth.RAD_TO_DEG) - 90.0F;
+    private void face(Vec3 direction) {
+        float facing = (float) (Mth.atan2(direction.z, direction.x) * Mth.RAD_TO_DEG) - 90.0F;
         setYRot(facing);
         setYBodyRot(facing);
         setYHeadRot(facing);
-        windup = 26;
-        setAttack(Attack.VOLLEY);
-        playSound(SoundEvents.WITHER_AMBIENT, 1.35F, 0.68F);
-        tell(server);
     }
 
-    private void beginRupture(ServerLevel server, LivingEntity primary) {
-        ArrayList<Vec3> marks = new ArrayList<>();
-        marks.add(primary.position());
-        server.players().stream().filter(p -> p != primary && eligibleTarget(p))
-                .sorted(Comparator.comparingDouble(this::distanceToSqr))
-                .limit(MAX_RUPTURE_TARGETS - 1).map(ServerPlayer::position).forEach(marks::add);
-        ruptureMarks = List.copyOf(marks);
-        windup = 38;
-        setAttack(Attack.RUPTURE);
-        playSound(SoundEvents.EVOKER_PREPARE_ATTACK, 1.5F, 0.5F);
-        tell(server);
+    GroundStrike activeGroundStrike() {
+        return groundStrike;
     }
 
     private void tell(ServerLevel server) {
@@ -246,22 +317,110 @@ public final class Chagaroth extends Monster {
                 }
             }
             case RUPTURE -> ruptureMarks.forEach(mark -> ring(server, mark, RUPTURE_RADIUS, 18));
+            case REND, HALO -> tellGroundStrike(server, false);
             default -> { }
         }
     }
 
     private static void ring(ServerLevel server, Vec3 point, double radius, int steps) {
+        ring(server, point, radius, steps, CRIMSON);
+    }
+
+    private static void ring(ServerLevel server, Vec3 point, double radius, int steps, DustParticleOptions color) {
         for (int i = 0; i < steps; i++) {
             double theta = 2.0 * Math.PI * i / steps;
-            server.sendParticles(CRIMSON, point.x + Math.cos(theta) * radius, point.y + 0.18,
+            server.sendParticles(color, point.x + Math.cos(theta) * radius, point.y + 0.18,
                     point.z + Math.sin(theta) * radius, 1, 0.0, 0.0, 0.0, 0.0);
+        }
+    }
+
+    private void tellGroundStrike(ServerLevel server, boolean impact) {
+        GroundStrike strike = groundStrike;
+        Vec3 center = strike.origin();
+        if (strike.attack() == Attack.REND) {
+            for (int i = 0; i <= 16; ++i) {
+                double along = REND_LENGTH * i / 16.0;
+                mark(server, strike.lanePoint(along, -REND_HALF_WIDTH), ROOT_GOLD);
+                mark(server, strike.lanePoint(along, REND_HALF_WIDTH), ROOT_GOLD);
+                if (impact) {
+                    Vec3 point = strike.lanePoint(REND_LENGTH * i / 16.0, 0);
+                    server.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, point.x, point.y + 0.24, point.z,
+                            2, 0.38, 0.07, 0.38, 0.02);
+                }
+            }
+            for (int i = -4; i <= 4; ++i) {
+                mark(server, strike.lanePoint(0, REND_HALF_WIDTH * i / 4.0), ROOT_GOLD);
+                mark(server, strike.lanePoint(REND_LENGTH, REND_HALF_WIDTH * i / 4.0), ROOT_GOLD);
+            }
+        } else {
+            ring(server, center, HALO_INNER, 30, HALO_VIOLET);
+            ring(server, center, HALO_OUTER, 51, HALO_VIOLET);
+            if (impact) {
+                double midpoint = (HALO_INNER + HALO_OUTER) * 0.5;
+                for (int i = 0; i < 24; ++i) {
+                    double theta = 2.0 * Math.PI * i / 24;
+                    server.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, center.x + Math.cos(theta) * midpoint,
+                            center.y + 0.22, center.z + Math.sin(theta) * midpoint, 3, 0.17, 0.12, 0.17, 0.055);
+                }
+            }
+        }
+    }
+
+    private static void mark(ServerLevel server, Vec3 point, DustParticleOptions color) {
+        server.sendParticles(color, point.x, point.y + 0.19, point.z, 1, 0, 0, 0, 0);
+    }
+
+    private void hitGroundStrike(ServerLevel server, Iterable<? extends LivingEntity> arenaTargets) {
+        for (LivingEntity target : arenaTargets) {
+            applyGroundStrike(target);
+        }
+        tellGroundStrike(server, true);
+        if (attack == Attack.REND) playSound(SoundEvents.RAVAGER_ATTACK, 1.5F, 0.60F);
+        else playSound(SoundEvents.WARDEN_SONIC_BOOM, 1.18F, 0.76F);
+    }
+
+    private boolean applyGroundStrike(LivingEntity target) {
+        if (groundStrike == null || phase != Phase.STRIKE || !groundStrike.contains(target.position())
+                || !damageArenaTarget(target, attack == Attack.REND ? 14.0F : 12.0F)) return false;
+        if (attack == Attack.REND) {
+            target.knockback(0.75, getX() - target.getX(), getZ() - target.getZ());
+        } else {
+            DreadPlagueContent.apply(target, 460, enraged() ? 1 : 0);
+        }
+        return true;
+    }
+
+    /** One immutable footprint feeds both the warning samples and impact check. */
+    record GroundStrike(Attack attack, Vec3 origin, Vec3 forward) {
+        static GroundStrike rend(Vec3 origin, Vec3 forward) {
+            return new GroundStrike(Attack.REND, origin, forward);
+        }
+
+        static GroundStrike halo(Vec3 origin) {
+            return new GroundStrike(Attack.HALO, origin, Vec3.ZERO);
+        }
+
+        Vec3 lanePoint(double along, double across) {
+            return origin.add(forward.scale(along)).add(-forward.z * across, 0, forward.x * across);
+        }
+
+        boolean contains(Vec3 point) {
+            if (Math.abs(point.y - origin.y) > GROUND_HEIGHT) return false;
+            if (attack == Attack.HALO) {
+                double distance = horizontalDistanceSquared(point, origin);
+                return distance >= HALO_INNER * HALO_INNER && distance <= HALO_OUTER * HALO_OUTER;
+            }
+            Vec3 offset = point.subtract(origin);
+            double along = offset.dot(forward);
+            double across = offset.x * -forward.z + offset.z * forward.x;
+            return along >= 0.0 && along <= REND_LENGTH && Math.abs(across) <= REND_HALF_WIDTH;
         }
     }
 
     private void hitSlam(ServerLevel server) {
         for (ServerPlayer player : server.players()) {
             if (insideGroundRing(player.position(), position(), SLAM_RADIUS, 2.4)
-                    && damageArenaPlayer(player, 15.0F)) {
+                    && damageArenaTarget(player, 15.0F)) {
                 player.knockback(1.05, getX() - player.getX(), getZ() - player.getZ());
             }
         }
@@ -273,7 +432,7 @@ public final class Chagaroth extends Monster {
         // Overlapping marks cannot multiply damage against one player.
         for (ServerPlayer player : server.players()) {
             if (ruptureMarks.stream().anyMatch(mark -> insideGroundRing(player.position(), mark, RUPTURE_RADIUS, 2.0))
-                    && damageArenaPlayer(player, 11.0F)) {
+                    && damageArenaTarget(player, 11.0F)) {
                 player.addEffect(new MobEffectInstance(MobEffects.WITHER, 60), this);
             }
         }
@@ -283,9 +442,9 @@ public final class Chagaroth extends Monster {
         playSound(SoundEvents.ENDER_DRAGON_HURT, 1.4F, 0.61F);
     }
 
-    private boolean damageArenaPlayer(ServerPlayer player, float amount) {
-        return player.isAlive() && !player.isCreative() && !player.isSpectator()
-                && getSensing().hasLineOfSight(player) && player.hurt(damageSources().mobAttack(this), amount);
+    private boolean damageArenaTarget(LivingEntity target, float amount) {
+        return target.isAlive() && (!(target instanceof Player player) || (!player.isCreative() && !player.isSpectator()))
+                && getSensing().hasLineOfSight(target) && target.hurt(damageSources().mobAttack(this), amount);
     }
 
     static boolean insideGroundRing(Vec3 subject, Vec3 center, double radius, double verticalTolerance) {
@@ -326,16 +485,35 @@ public final class Chagaroth extends Monster {
         return getHealth() <= getMaxHealth() * 0.35F;
     }
 
-    private void setAttack(Attack next) {
-        attack = next;
-        entityData.set(POSE, next.ordinal());
+    private void setPhase(Phase next, int duration) {
+        phase = next;
+        phaseTicks = duration;
+        entityData.set(POSE, attack.ordinal() | (next.ordinal() << 3) | (duration << 5));
+        entityData.set(PHASE_START, level().getGameTime());
     }
 
-    private void clearAttack(Attack next) {
-        setAttack(next);
+    private void clearAttack() {
+        attack = Attack.IDLE;
+        setPhase(Phase.IDLE, 0);
         volleyAim = null;
         ruptureMarks = List.of();
+        groundStrike = null;
     }
 
-    private enum Attack { IDLE, VOLLEY, SLAM, RUPTURE, RECOVER }
+    public enum Phase {
+        IDLE, WINDUP, STRIKE, RECOVER;
+        private static final Phase[] VALUES = values();
+    }
+
+    public enum Attack {
+        IDLE(0, 0), VOLLEY(26, 8), SLAM(30, 8), RUPTURE(38, 10), REND(34, 9), HALO(46, 12);
+        private static final Attack[] VALUES = values();
+        final int windupTicks;
+        final int strikeTicks;
+
+        Attack(int windupTicks, int strikeTicks) {
+            this.windupTicks = windupTicks;
+            this.strikeTicks = strikeTicks;
+        }
+    }
 }

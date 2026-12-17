@@ -38,3 +38,9 @@ The remaining roadmap is tracked against the [upstream checklist](UPSTREAM_PORT_
 - Added ordinary Dark Realm shadows, Sacthoth’s ritual and defeat reward, and the persistent Soul Reaper. The Sacthoth’s ritual substitutes two ingredients not yet ported; see the Dark Realm notes.
 - Updated the local texture importer for Asorah, Dragon Minion and Lesser Shoggoth. Custom modern UVs for J’zahar and certain other models still use newly authored textures rather than an incorrect atlas swap.
 - All 38 required GameTests passed on pinned NeoForge 21.1.213. An additional live-dimension fixture passed 43/43 including J’zahar altar retry/one-time reward, Ethaxium infusion, and Dark Realm Sacthoth summon. This is not a full survival playthrough or legacy save migration.
+
+## Alpha 4: expanded bosses, procedural lair and Dread Plague
+
+- Asorah, Cha’garoth, J’zahar and Sacthoth each gain two new attacks with distinct warning, strike and recovery animations. The existing progression drops are unchanged.
+- New Cha’garoth lairs have 14–17 rooms in the normal layout, branches, loops, stairs, supply caches and a 41×41 arena. The older layout assets stay available to previously generated lairs. The native structure fixture verified paths, saved loot and spawner data, and a single boss spawn. A standalone topology check was exercised across 4,096 seeds.
+- Dread Plague II converts a bounded patch of exposed wilderness to Dreadlands biome and saves and syncs those changes. No blocks are replaced. Turning off biome spread does not revert past changes. See the [Alpha 4 guide](ALPHA4_COMBAT_AND_DREADLANDS.md) for the opt-out and attack list.

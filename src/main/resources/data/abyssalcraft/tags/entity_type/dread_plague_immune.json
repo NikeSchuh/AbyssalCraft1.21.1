@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "abyssalcraft:chagaroth",
+    {"id": "abyssalcraft:dreadling", "required": false},
+    {"id": "abyssalcraft:dreadspawn", "required": false},
+    {"id": "abyssalcraft:greaterdreadspawn", "required": false}
+  ]
+}

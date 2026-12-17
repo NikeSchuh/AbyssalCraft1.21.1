@@ -1,5 +1,6 @@
 package com.shinoow.abyssalcraft.entity;
 
+import com.shinoow.abyssalcraft.plague.DreadPlagueContent;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -52,6 +53,7 @@ public final class DreadCharge extends ThrowableItemProjectile {
             boolean harmed = victim.hurt(damageSources().indirectMagic(this, owner), 8.0F);
             if (harmed) {
                 victim.addEffect(new MobEffectInstance(MobEffects.WITHER, 60), owner);
+                DreadPlagueContent.apply(victim, 200, 0);
             }
         }
     }

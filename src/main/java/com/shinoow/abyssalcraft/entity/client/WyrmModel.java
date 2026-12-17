@@ -1,5 +1,7 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 package com.shinoow.abyssalcraft.entity.client;
 
+import com.shinoow.abyssalcraft.entity.Asorah;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -12,12 +14,13 @@ import net.minecraft.world.entity.monster.Phantom;
 
 /** Original replacement wyrm model, with jointed wings, neck, jaw and two-piece tail. */
 final class WyrmModel extends HierarchicalModel<Phantom> {
-    private final ModelPart root, spine, head, jaw, left, right, leftTip, rightTip, tail, tailTip;
+    private final ModelPart root, spine, neck, head, jaw, left, right, leftTip, rightTip, tail, tailTip;
 
     WyrmModel(ModelPart root) {
         this.root = root;
         spine = root.getChild("spine");
-        head = spine.getChild("neck").getChild("head");
+        neck = spine.getChild("neck");
+        head = neck.getChild("head");
         jaw = head.getChild("jaw");
         left = spine.getChild("left_wing");
         right = spine.getChild("right_wing");
@@ -86,5 +89,30 @@ final class WyrmModel extends HierarchicalModel<Phantom> {
         rightTip.zRot += 0.30F * Mth.cos(age * 0.31F - 0.5F);
         tail.yRot += Mth.sin(age * 0.16F) * 0.22F;
         tailTip.yRot += Mth.sin(age * 0.16F - 0.55F) * 0.31F;
+        if (entity instanceof Asorah asorah) {
+            applyBossPose(asorah, age, flap);
+        }
+    }
+
+    private void applyBossPose(Asorah boss, float age, float flap) {
+        var pose = boss.attackPose(Mth.clamp(age - boss.tickCount, 0F, 1F));
+        if (pose.phase() == Asorah.Phase.IDLE) return;
+        var frame = AsorahWyrmAnimation.sample(pose);
+        spine.y -= Mth.cos(age * 0.31F + 0.6F) * 0.68F * frame.flapDamp();
+        spine.xRot += frame.bodyPitch();
+        neck.xRot += frame.neckPitch();
+        neck.z += frame.neckReach();
+        head.xRot += frame.headPitch();
+        jaw.xRot += frame.jaw();
+        float wingFlap = .43F * flap * frame.flapDamp();
+        float tipFlap = .30F * Mth.cos(age * .31F - .5F) * frame.flapDamp();
+        left.zRot += frame.wing() + wingFlap;
+        right.zRot -= frame.wing() + wingFlap;
+        left.yRot += frame.wingSweep();
+        right.yRot -= frame.wingSweep();
+        leftTip.zRot += frame.tip() + tipFlap;
+        rightTip.zRot -= frame.tip() + tipFlap;
+        tail.xRot += frame.tail();
+        tailTip.xRot += frame.tail() * .66F;
     }
 }

@@ -115,16 +115,20 @@ final class JzaharModel extends HierarchicalModel<Jzahar> {
         staffArm.xRot += Mth.cos(stride * .63F) * movement * .08F + oscillation * .027F;
         bookArm.xRot -= Mth.cos(stride * .63F) * movement * .16F;
         gem.yRot += age * .069F;
-        float wave = .035F + movement * .09F;
-        switch (mob.animationPose()) {
-            case VOLLEY -> { staffArm.xRot -= .8F; head.xRot -= .08F; }
-            case SHOUT -> { staffArm.zRot -= .25F; bookArm.zRot += .34F; head.xRot -= .26F; torso.xRot += .13F; }
-            case QUAKE -> { staffArm.xRot -= 1.19F; torso.xRot -= .2F; }
-            case IMPLOSION -> { bookArm.xRot -= .93F; book.yRot += .24F; head.xRot += .13F; }
-            case SINGULARITY -> { staffArm.xRot -= .81F; bookArm.xRot -= 1.12F; wave += .11F; }
-            case RECOVER -> { torso.xRot += .23F; staffArm.xRot += .19F; head.xRot += .08F; }
-            default -> {}
-        }
+        Jzahar.AnimationFrame frame = mob.animationFrame(Mth.clamp(age - mob.tickCount, 0F, 1F));
+        Motion motion = motion(frame);
+        staffArm.xRot += motion.staffPitch;
+        staffArm.zRot += motion.staffRoll;
+        bookArm.xRot += motion.bookPitch;
+        bookArm.zRot += motion.bookRoll;
+        head.xRot += motion.headPitch;
+        torso.xRot += motion.torsoPitch;
+        torso.yRot += motion.torsoYaw;
+        torso.y += motion.crouch;
+        book.yRot += motion.bookTwist;
+        gem.yRot += motion.gemTwist;
+
+        float wave = .035F + movement * .09F + motion.flutter;
         for (int i = 0; i < tendrils.length; i++) {
             float flutter = Mth.sin(age * .19F + 1.6F * i) * wave;
             tendrils[i].xRot += flutter;
@@ -134,4 +138,74 @@ final class JzaharModel extends HierarchicalModel<Jzahar> {
             faceTendrils[i].xRot += Mth.sin(age * .2F + i * 1.14F) * .074F;
         }
     }
+
+    /** Local bone offsets sampled from the authoritative stage clock, including for late trackers. */
+    private static Motion motion(Jzahar.AnimationFrame frame) {
+        Clips clips = switch (frame.pose()) {
+            case VOLLEY -> VOLLEY;
+            case SHOUT -> SHOUT;
+            case QUAKE -> QUAKE;
+            case IMPLOSION -> IMPLOSION;
+            case SINGULARITY -> SINGULARITY;
+            case RIFT_LANES -> RIFT_LANES;
+            case HALO -> HALO;
+            case IDLE -> IDLE;
+        };
+        float t = frame.progress();
+        return switch (frame.stage()) {
+            case IDLE -> NEUTRAL;
+            case WINDUP -> Motion.mix(NEUTRAL, clips.coiled, smooth(t));
+            case STRIKE -> Motion.mix(clips.impact, clips.followThrough, smooth(t));
+            case RECOVER -> Motion.mix(clips.followThrough, NEUTRAL, smooth(t));
+        };
+    }
+
+    private static float smooth(float t) { return t * t * (3F - 2F * t); }
+
+    private record Clips(Motion coiled, Motion impact, Motion followThrough) {}
+
+    private record Motion(float staffPitch, float staffRoll, float bookPitch, float bookRoll,
+                          float headPitch, float torsoPitch, float torsoYaw, float crouch,
+                          float bookTwist, float gemTwist, float flutter) {
+        private static Motion mix(Motion a, Motion b, float t) {
+            return new Motion(
+                    Mth.lerp(t, a.staffPitch, b.staffPitch), Mth.lerp(t, a.staffRoll, b.staffRoll),
+                    Mth.lerp(t, a.bookPitch, b.bookPitch), Mth.lerp(t, a.bookRoll, b.bookRoll),
+                    Mth.lerp(t, a.headPitch, b.headPitch), Mth.lerp(t, a.torsoPitch, b.torsoPitch),
+                    Mth.lerp(t, a.torsoYaw, b.torsoYaw), Mth.lerp(t, a.crouch, b.crouch),
+                    Mth.lerp(t, a.bookTwist, b.bookTwist), Mth.lerp(t, a.gemTwist, b.gemTwist),
+                    Mth.lerp(t, a.flutter, b.flutter));
+        }
+    }
+
+    private static final Motion NEUTRAL = new Motion(0,0,0,0,0,0,0,0,0,0,0);
+    private static final Clips IDLE = new Clips(NEUTRAL, NEUTRAL, NEUTRAL);
+    private static final Clips VOLLEY = new Clips(
+            new Motion(-.82f,-.13f,-.2f,.15f,-.32f,-.12f,.25f,-.6f,.0f,1.1f,.02f),
+            new Motion(-1.48f,-.06f,-.12f,.04f,.05f,.24f,-.07f,.6f,.0f,2.4f,.12f),
+            new Motion(-.38f,-.12f,-.24f,.06f,.13f,.19f,.03f,.4f,.0f,3.0f,.035f));
+    private static final Clips SHOUT = new Clips(
+            new Motion(-.36f,-.39f,-.45f,.45f,-.49f,-.24f,.02f,-1.0f,.06f,.5f,.06f),
+            new Motion(-.75f,-.79f,-.6f,.72f,.24f,.38f,0f,1.3f,-.05f,1.2f,.26f),
+            new Motion(-.14f,-.36f,-.2f,.33f,.13f,.18f,0f,.65f,.0f,1.7f,.06f));
+    private static final Clips QUAKE = new Clips(
+            new Motion(-2.01f,-.33f,-.33f,.27f,-.26f,-.25f,.2f,-1.4f,.0f,.5f,.04f),
+            new Motion(-.58f,-.25f,-.16f,.14f,.37f,.55f,-.14f,3.1f,.0f,1.5f,.24f),
+            new Motion(-.3f,-.14f,-.28f,.12f,.22f,.28f,-.06f,1.9f,.0f,1.6f,.08f));
+    private static final Clips IMPLOSION = new Clips(
+            new Motion(-.38f,-.2f,-1.28f,.2f,.29f,-.11f,-.09f,-.2f,.61f,.65f,.03f),
+            new Motion(-.16f,-.46f,-1.76f,.82f,-.19f,.15f,.23f,.65f,-.55f,1.8f,.17f),
+            new Motion(-.13f,-.17f,-.72f,.16f,.2f,.19f,.09f,.95f,-.22f,2f,.055f));
+    private static final Clips SINGULARITY = new Clips(
+            new Motion(-1.62f,-.62f,-1.42f,.6f,-.24f,-.19f,0f,-1.7f,.42f,2.0f,.16f),
+            new Motion(-1.53f,.3f,-1.67f,-.23f,.09f,.28f,0f,.3f,-.46f,4.0f,.25f),
+            new Motion(-.4f,-.45f,-.45f,.38f,.17f,.36f,0f,2.3f,-.19f,5.4f,.14f));
+    private static final Clips RIFT_LANES = new Clips(
+            new Motion(-.96f,-.79f,-.91f,.27f,.10f,-.1f,-.43f,-.45f,.37f,1.7f,.07f),
+            new Motion(-1.25f,.24f,-1.35f,.83f,.08f,.25f,.54f,.85f,-.60f,3.2f,.23f),
+            new Motion(-.52f,.01f,-.76f,.41f,.12f,.18f,.21f,1.2f,-.21f,3.4f,.08f));
+    private static final Clips HALO = new Clips(
+            new Motion(-1.83f,-.61f,-.64f,.59f,-.18f,-.31f,-.18f,-1.6f,.25f,2.2f,.11f),
+            new Motion(-.89f,-1.09f,-.56f,.98f,.15f,.28f,.29f,1.2f,-.44f,4.1f,.29f),
+            new Motion(-.44f,-.76f,-.28f,.69f,.04f,.19f,.06f,1.45f,-.16f,5.7f,.16f));
 }
