@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "abyssalcraft:omothol"
+  ],
+  "spawners": [
+    {
+      "type": "abyssalcraft:remnant",
+      "weight": 25,
+      "minCount": 2,
+      "maxCount": 3
+    }
+  ]
+}

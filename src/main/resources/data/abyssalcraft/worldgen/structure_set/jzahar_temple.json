@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "abyssalcraft:jzahar_temple",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:concentric_rings",
+    "distance": 0,
+    "spread": 1,
+    "count": 1,
+    "salt": 77415871,
+    "preferred_biomes": "#abyssalcraft:has_structure/omothol_landmark"
+  }
+}

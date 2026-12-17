@@ -48,9 +48,15 @@ public final class NecronomiconItem extends Item {
         if (!level.isClientSide) {
             player.displayClientMessage(Component.translatable("abyssalcraft.ritual.guide.title", tier + 1,
                     energy(stack), capacity()).withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD), false);
+            if (tier >= 1) {
+                player.displayClientMessage(Component.translatable("abyssalcraft.ritual.guide.sacthoth"), false);
+            }
             player.displayClientMessage(Component.translatable("abyssalcraft.ritual.guide.circle"), false);
             player.displayClientMessage(Component.translatable("abyssalcraft.ritual.guide.pedestal"), false);
             player.displayClientMessage(Component.translatable("abyssalcraft.ritual.guide." + tier), false);
+            if (tier >= 3) {
+                player.displayClientMessage(Component.translatable("abyssalcraft.ritual.guide.endgame"), false);
+            }
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }

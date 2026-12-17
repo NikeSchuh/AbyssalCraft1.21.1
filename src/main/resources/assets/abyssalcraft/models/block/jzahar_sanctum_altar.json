@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "minecraft:block/respawn_anchor_top_on",
+    "bottom": "abyssalcraft:block/ethaxiumbrick",
+    "front": "abyssalcraft:block/chiseled_ethaxium_brick",
+    "side": "abyssalcraft:block/ethaxiumbrick"
+  }
+}

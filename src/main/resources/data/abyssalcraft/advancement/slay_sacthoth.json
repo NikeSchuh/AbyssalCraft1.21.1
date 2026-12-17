@@ -1,0 +1,34 @@
+{
+  "parent": "abyssalcraft:into_dark_realm",
+  "display": {
+    "icon": {
+      "id": "abyssalcraft:soulreaper"
+    },
+    "title": {
+      "translate": "advancements.abyssalcraft.slay_sacthoth.title"
+    },
+    "description": {
+      "translate": "advancements.abyssalcraft.slay_sacthoth.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "progress": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "abyssalcraft:shadowboss"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

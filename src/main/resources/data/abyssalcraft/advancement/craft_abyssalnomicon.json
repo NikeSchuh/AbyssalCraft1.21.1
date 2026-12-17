@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "abyssalcraft:abyssalnomicon"
+    },
+    "title": {
+      "translate": "abyssalcraft.advancement.craft_abyssalnomicon.title"
+    },
+    "description": {
+      "translate": "abyssalcraft.advancement.craft_abyssalnomicon.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "progress": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "abyssalcraft:abyssalnomicon"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "abyssalcraft:claim_gatekeeper_essence"
+}

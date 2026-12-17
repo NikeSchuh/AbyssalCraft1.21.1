@@ -2,6 +2,10 @@ package com.shinoow.abyssalcraft;
 
 import com.shinoow.abyssalcraft.coralium.CoraliumContent;
 import com.shinoow.abyssalcraft.content.ArmorContent;
+import com.shinoow.abyssalcraft.entity.DarkRealmContent;
+import com.shinoow.abyssalcraft.entity.JzaharContent;
+import com.shinoow.abyssalcraft.progression.OmotholProgression;
+import com.shinoow.abyssalcraft.world.omothol.OmotholContent;
 import com.shinoow.abyssalcraft.content.Content;
 import com.shinoow.abyssalcraft.entity.ChagarothContent;
 import com.shinoow.abyssalcraft.ritual.TransmutatorContent;
@@ -27,5 +31,9 @@ public final class AbyssalCraft {
         CoraliumContent.register(modBus);
         TransmutatorContent.register(modBus);
         LairContent.register(modBus);
+        JzaharContent.register(modBus);
+        OmotholContent.register(modBus);
+        OmotholProgression.register(modBus);
+        DarkRealmContent.register(modBus);
     }
 }

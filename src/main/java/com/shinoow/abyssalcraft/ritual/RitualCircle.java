@@ -38,20 +38,29 @@ final class RitualCircle {
                     List.of(mc("redstone"), mc("redstone"), mc("redstone"), mc("redstone"),
                             ac("oblivionshard"), ac("oblivionshard"), ac("oblivionshard"), ac("oblivionshard")),
                     ac("oc"), ""),
+            new Rite("sacthoth", 1, RitualRules.gate(1), 1_000, "",
+                    List.of(mc("obsidian"), mc("obsidian"), mc("obsidian"), mc("obsidian"),
+                            ac("oc"), ac("liquid_coralium_bucket"), ac("shadowgem"), ac("psdl")),
+                    "", ac("shadowboss")),
             new Rite("asorah", 1, RitualRules.gate(1), 1_000, "",
 
                     List.of(mc("gold_ingot"), mc("gold_ingot"), mc("gold_ingot"), mc("gold_ingot"),
                             ac("transmutationgem"), ac("liquid_coralium_bucket"), mc("enchanting_table")),
                     "", ac("dragonboss")),
             new Rite("dreadlands_gateway", 1, RitualRules.gate(1), 10_000, ac("gatewaykey"),
-                    List.of(ac("transmutationgem"), ac("psdl"), ac("eoa")), ac("gatewaykeydl"), ""));
+                    List.of(ac("transmutationgem"), ac("psdl"), ac("eoa")), ac("gatewaykeydl"), ""),
+            new Rite("ethaxium_infusion", 3, RitualRules.gate(3), 1_000, ac("lifecrystal"),
+                    List.of(ac("ethbrick"), ac("ethbrick"), ac("ethbrick"), ac("ethbrick")),
+                    ac("ethaxiumingot"), ""));
 
     private RitualCircle() {}
     private static String ac(String path) { return RitualContent.MOD_ID + ":" + path; }
     private static String mc(String path) { return "minecraft:" + path; }
 
     static void form(ServerLevel level, BlockPos center, RitualStone stone, Player player, NecronomiconItem book) {
-        if (book.tier() < stone.tier || !level.dimension().location().toString().equals(RitualRules.gate(stone.tier))) {
+        String current = level.dimension().location().toString();
+        boolean shadowAltar = stone.tier >= 1 && current.equals(ac("dark_realm"));
+        if (book.tier() < stone.tier || (!shadowAltar && !current.equals(RitualRules.gate(stone.tier)))) {
             message(player, "formation_tier", stone.tier + 1, RitualRules.gate(stone.tier));
             return;
         }
@@ -99,8 +108,20 @@ final class RitualCircle {
         }
 
         Rite rite = match.get();
-        if (altar.tier < rite.tier || book.tier() < rite.tier || !current.equals(rite.dimension)) {
+        boolean shadowRite = rite.id.equals("sacthoth");
+        if (altar.tier < rite.tier || book.tier() < rite.tier
+                || (!current.equals(rite.dimension) && !(shadowRite && current.equals(ac("dark_realm"))))) {
             message(player, "wrong_tier", rite.tier + 1, rite.dimension);
+            return;
+        }
+
+        if (shadowRite && level.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) {
+            message(player, "sacthoth_peaceful");
+            return;
+        }
+        if (shadowRite && !level.getEntitiesOfClass(com.shinoow.abyssalcraft.entity.Sacthoth.class,
+                new net.minecraft.world.phys.AABB(center).inflate(60), Entity::isAlive).isEmpty()) {
+            message(player, "sacthoth_present");
             return;
         }
         if (book.energy(heldBook) < rite.cost) {

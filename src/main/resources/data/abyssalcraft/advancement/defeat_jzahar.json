@@ -1,0 +1,18 @@
+{
+  "parent": "abyssalcraft:into_omothol",
+  "display": {
+    "icon": {"id": "abyssalcraft:gatekeeperessence"},
+    "title": {"translate": "advancements.abyssalcraft.defeat_jzahar.title"},
+    "description": {"translate": "advancements.abyssalcraft.defeat_jzahar.description"},
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "defeat": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {"entity": {"type": "abyssalcraft:jzahar"}}
+    }
+  }
+}

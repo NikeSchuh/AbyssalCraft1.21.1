@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "abyssalcraft:necronomicon_omt"
+    },
+    "title": {
+      "translate": "abyssalcraft.advancement.craft_omothol_necronomicon.title"
+    },
+    "description": {
+      "translate": "abyssalcraft.advancement.craft_omothol_necronomicon.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "progress": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "abyssalcraft:necronomicon_omt"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "abyssalcraft:into_omothol"
+}

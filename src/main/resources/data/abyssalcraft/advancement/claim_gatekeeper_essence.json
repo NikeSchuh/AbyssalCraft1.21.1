@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "abyssalcraft:gatekeeperessence"
+    },
+    "title": {
+      "translate": "abyssalcraft.advancement.claim_gatekeeper_essence.title"
+    },
+    "description": {
+      "translate": "abyssalcraft.advancement.claim_gatekeeper_essence.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "progress": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "abyssalcraft:gatekeeperessence"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "abyssalcraft:craft_omothol_necronomicon"
+}

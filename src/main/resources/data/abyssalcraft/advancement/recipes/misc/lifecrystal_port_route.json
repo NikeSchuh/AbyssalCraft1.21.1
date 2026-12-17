@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "found_omothol_stone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": "abyssalcraft:omotholstone"}]}
+    }
+  },
+  "rewards": {"recipes": ["abyssalcraft:content/lifecrystal_port_route"]}
+}

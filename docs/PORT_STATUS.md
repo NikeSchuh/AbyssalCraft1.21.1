@@ -30,3 +30,11 @@ The remaining roadmap is tracked against the [upstream checklist](UPSTREAM_PORT_
 - The fuelled Transmutator now upgrades Dread Key to Omothol Gateway Key. The old temporary altar shortcut was removed. Liquid Coralium can be collected in the Wasteland and replaces the water placeholder for Asorah.
 - Added the 16 Abyssalnite, Refined Coralium, Dreadium and Ethaxium armor pieces.
 - All 25 required GameTests passed on pinned NeoForge 21.1.213. A separate embedded world fixture verified natural lair generation, its entrance and clear boss area, and a single real boss spawn. A full normal survival playthrough, late Omothol and Dark Realm boss progression, and original asset parity are not claimed.
+
+## Alpha 3: Omothol and the Dark Realm
+
+- Added native Omothol city and temple world generation, mineable Ethaxium, Remnants, and J’zahar with guarded activation and his one-time Gatekeeper’s Essence.
+- Added the Omothol and Abyssalnomicon acquisition checks, an Ethaxium infusion rite, and a temporary Life Crystal recipe. The original elemental crystal pipeline, full research interface and legacy catalog are not yet ported.
+- Added ordinary Dark Realm shadows, Sacthoth’s ritual and defeat reward, and the persistent Soul Reaper. The Sacthoth’s ritual substitutes two ingredients not yet ported; see the Dark Realm notes.
+- Updated the local texture importer for Asorah, Dragon Minion and Lesser Shoggoth. Custom modern UVs for J’zahar and certain other models still use newly authored textures rather than an incorrect atlas swap.
+- All 38 required GameTests passed on pinned NeoForge 21.1.213. An additional live-dimension fixture passed 43/43 including J’zahar altar retry/one-time reward, Ethaxium infusion, and Dark Realm Sacthoth summon. This is not a full survival playthrough or legacy save migration.

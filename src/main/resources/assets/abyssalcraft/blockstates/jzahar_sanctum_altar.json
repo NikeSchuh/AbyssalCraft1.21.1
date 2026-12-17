@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "abyssalcraft:block/jzahar_sanctum_altar"
+    },
+    "facing=east": {
+      "model": "abyssalcraft:block/jzahar_sanctum_altar",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "abyssalcraft:block/jzahar_sanctum_altar",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "abyssalcraft:block/jzahar_sanctum_altar",
+      "y": 270
+    }
+  }
+}

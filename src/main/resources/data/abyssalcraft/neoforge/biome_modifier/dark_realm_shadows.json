@@ -1,0 +1,30 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "abyssalcraft:dark_realm",
+  "spawners": [
+    {
+      "type": "abyssalcraft:shadowcreature",
+      "weight": 60,
+      "minCount": 2,
+      "maxCount": 4
+    },
+    {
+      "type": "abyssalcraft:shadowmonster",
+      "weight": 30,
+      "minCount": 1,
+      "maxCount": 3
+    },
+    {
+      "type": "abyssalcraft:shadowghoul",
+      "weight": 22,
+      "minCount": 1,
+      "maxCount": 3
+    },
+    {
+      "type": "abyssalcraft:shadowbeast",
+      "weight": 10,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}
